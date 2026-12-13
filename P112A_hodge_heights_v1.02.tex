@@ -1,0 +1,665 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{patterns,positioning,calc}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Absolute Hodge Tensors on Abelian Varieties Satisfy Degree-Free Height Bounds},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Cp}{\mathbf{C}_p}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\BdR}{B_{\mathrm{dR}}}
+\newcommand{\BdRp}{B_{\mathrm{dR}}^+}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calX}{\mathcal{X}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\scrL}{\mathscr{L}}
+\newcommand{\frakM}{\mathfrak{M}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\et}{\mathrm{\acute{e}t}}
+\newcommand{\Hod}{\mathrm{Hod}}
+\newcommand{\Weil}{\mathrm{Weil}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\logdR}{\log\mathrm{dR}}
+
+\title[Absolute Hodge Tensors Satisfy Degree-Free Height Bounds]{Absolute Hodge Tensors on Abelian Varieties Satisfy Degree-Free Height Bounds}
+\author{Dave Goel}
+\subjclass[2020]{Primary 14G40, 11G10; Secondary 14C30, 14F30, 11G50, 14K15}
+\keywords{Absolute Hodge cycles, abelian varieties, Weil height, integral $p$-adic Hodge theory, $A_{\mathrm{inf}}$-cohomology, Breuil--Kisin--Fargues modules}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.15\baselineskip}
+
+\begin{abstract}
+We prove a completely degree-free Betti-to-de Rham height bound for arbitrary fixed-degree rational Hodge tensors on smooth polarized abelian schemes over number fields. In any fixed algebraic de Rham frame, every rational Hodge tensor of type $(0,0)$ over an algebraic point has algebraic de Rham coordinates whose logarithmic Weil height is bounded linearly by the base-point height, the logarithm of its Betti denominator, and the logarithm of one plus its polarized Hodge norm---with zero dependence on the field degree and no ramification, bad-reduction, or small-prime exclusions. Consequently, orthogonal projectors onto varying rational sub-Hodge structures in any fixed polarizable pure tensor construction satisfy a degree-free bound whose constant is independent of both the field degree and the varying subspace (entering only through its Betti denominator). The proof passes to a fixed Bertini curve family and combines Andr\'e's motivated-cycle theorem, Scholze's comparison, and \v{C}esnavi\v{c}ius--Koshikawa integral log-de Rham comparison over level-$3$/$4$ covers with Siegel-space Schwarz contraction.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Deligne's foundational theorem on Hodge cycles \cite{Del82} asserts that every rational Hodge class on an abelian variety defined over $\overline{\Q}$ is absolute Hodge: its Betti realization is accompanied by compatible algebraic de Rham and $\ell$-adic \'etale realizations, so its de Rham coordinates in any algebraic frame are algebraic numbers. Controlling the arithmetic complexity---specifically, the absolute logarithmic Weil height---of these algebraic de Rham coordinates across varying algebraic fibers $\calA_b$ ($b \in U(\overline{\Q})$) of a smooth polarized abelian scheme $\calA \to U$ over a number field $E_0$ is a central problem in arithmetic Hodge theory and transcendence, closely tied to Mumford--Tate groups, unlikely intersections, and Grothendieck's period conjecture \cite{Gro66,And04}.
+
+Quantitative bounds on algebraic cycles, endomorphisms, and Hodge tensors on abelian varieties naturally split into two complementary problems: bounding intrinsic Betti complexity (such as minimal isogeny degrees, endomorphism norms, or Hodge and Mumford--Tate discriminants) and transferring Betti bounds into explicit algebraic de Rham coordinates. Classical effective estimates---for minimal isogeny and polarization degrees by Masser--W\"ustholz \cite{MW93} and Gaudron--R\'emond \cite{GR14}, and for principally polarized Betti discriminants and canonical-projector denominators by Baldi--Binyamini--Daw--Urbanik \cite[Theorems~4.1 and~4.5]{BBDU26}---grow polynomially in the field degree $[E_0(b) : \Q]$. On the $p$-adic transfer side, classical integral comparisons such as Fontaine--Laffaille theory \cite{FL82} require good reduction, unramified local fields, and small weights ($p > \text{weight} + 1$, where the weight grows with the tensor degree $l$), excluding small primes $p = 2, 3$ and wildly ramified bad-reduction models. Integral $p$-adic Hodge-tensor constructions were previously established locally at good primes for Shimura varieties ($p > 2$ by Kisin \cite{Kis10} and $p = 2$ by Kim--Madapusi~Pera \cite{KMP16}), while Andr\'e's $G$-function method \cite{And89} yields global diophantine relations among periods of abelian pencils under archimedean proximity hypotheses. Modern integral $p$-adic Hodge theory \cite{BMS18,CK19} removed local small-prime and ramification restrictions, yet we are not aware of a uniform global Betti-to-de Rham coordinate height bound for each fixed tensor degree $l \ge 1$ over all algebraic fibers.
+
+In this paper, we prove a universal Betti-to-de Rham height transfer bound for arbitrary fixed-degree rational Hodge tensors on any smooth polarized abelian scheme $\calA \to U$ over a number field, with \emph{zero} dependence on the field degree $[E_0(b) : \Q]$ and \emph{zero} ramification, bad-reduction, or small-prime exclusions (Theorem~\ref{thm:main}; Figure~\ref{fig:before-after}, Table~\ref{tab:before-after}). As a direct corollary, orthogonal projectors onto varying rational sub-Hodge structures inside any fixed polarizable pure tensor construction satisfy a degree-free height bound $C'(1 + h(b) + \log N)$ whose constant $C'$ is independent of both $[E_0(b) : \Q]$ and the varying subspace $W$, which enters only through the Betti denominator $N$ of its projector (Corollary~\ref{cor:projectors}).
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  >=latex,
+  exclfill/.style={fill=red!24!white},
+  exclpat/.style={pattern=north west lines, pattern color=red!72!black!65},
+  openfill/.style={fill=gray!18!white},
+  priorfill/.style={fill=green!16!white},
+  priorpat/.style={pattern=vertical lines, pattern color=green!50!black!65},
+  newfill/.style={fill=green!42!teal!32},
+  newhatch/.style={pattern=north east lines, pattern color=green!45!black!70},
+  rowbox/.style={draw=black!55, line width=0.55pt},
+  lbl/.style={font=\scriptsize, align=center},
+  rowlbl/.style={font=\scriptsize\bfseries, anchor=east, align=right}
+]
+
+\def\xL{2.55}
+\def\xM{5.15}
+\def\xS{7.65}
+\def\xG{7.98}
+\def\xP{10.70}
+\def\xR{16.80}
+
+\def\yA{4.92}
+\def\yB{2.90}
+\def\yC{0.88}
+\def\hR{1.56}
+
+\node[font=\small\bfseries, anchor=south] at (8.60, 7.46)
+  {Chronological Progress on Betti-to-de Rham Height Bounds for Absolute Hodge Tensors};
+\node[font=\scriptsize, text=black!75, anchor=south] at (8.60, 7.06)
+  {Local prime/ramification coverage (left) and global coordinate height transfer for each fixed tensor construction (right)};
+
+\node[font=\scriptsize\bfseries, text=black!85, anchor=south] at ({0.5*(\xL+\xS)}, 6.58) {Local Primes \& Reduction};
+\node[font=\scriptsize\bfseries, text=black!85, anchor=south] at ({0.5*(\xG+\xR)}, 6.58) {Global Height Transfer ($[E_0(b):\mathbb{Q}]$ \& Fixed Tensor Degree $l$)};
+
+\node[rowlbl, text width=2.20cm, align=right] at (\xL - 0.14, \yA + 0.5*\hR)
+  {1982\\ {\normalfont\scriptsize [Del82, FL82]}};
+\fill[exclfill]  (\xL, \yA) rectangle (\xM, \yA + \hR);
+\fill[exclpat]   (\xL, \yA) rectangle (\xM, \yA + \hR);
+\fill[priorfill] (\xM, \yA) rectangle (\xS, \yA + \hR);
+\fill[priorpat]  (\xM, \yA) rectangle (\xS, \yA + \hR);
+\draw[rowbox]    (\xL, \yA) rectangle (\xS, \yA + \hR);
+\draw[red!70!black, dashed, line width=0.6pt] (\xM, \yA) -- (\xM, \yA + \hR);
+\node[lbl, text width=2.20cm, align=center, fill=white, fill opacity=0.93, text opacity=1, inner sep=2.0pt, rounded corners=1.5pt, text=red!65!black]
+  at ({0.5*(\xL+\xM)}, \yA + 0.5*\hR) {\textbf{EXCLUDED}\\ $p \le w(l)+1$,\\ wild, bad models};
+\node[lbl, text width=2.10cm, align=center, fill=white, fill opacity=0.93, text opacity=1, inner sep=2.0pt, rounded corners=1.5pt, text=green!30!black]
+  at ({0.5*(\xM+\xS)}, \yA + 0.5*\hR) {\textbf{Local good}\\ unramified\\ \mbox{$p > w(l)+1$}};
+
+\fill[openfill]  (\xG, \yA) rectangle (\xR, \yA + \hR);
+\draw[rowbox]    (\xG, \yA) rectangle (\xR, \yA + \hR);
+\node[lbl, text width=8.20cm, align=center, text=black!82] at ({0.5*(\xG+\xR)}, \yA + 0.5*\hR)
+  {\textbf{OPEN:} Algebraicity of $\tau_{\mathrm{dR}}$ proved {[}Del82{]};\\
+   no uniform global Betti-to-de Rham coordinate height bound};
+
+\node[rowlbl, text width=2.20cm, align=right] at (\xL - 0.14, \yB + 0.5*\hR)
+  {1993--2026\\ {\normalfont\scriptsize [MW93, GR14,}\\ {\normalfont\scriptsize BMS18, CK19,}\\ {\normalfont\scriptsize BBDU26]}};
+\fill[priorfill] (\xL, \yB) rectangle (\xS, \yB + \hR);
+\fill[priorpat]  (\xL, \yB) rectangle (\xS, \yB + \hR);
+\draw[rowbox]    (\xL, \yB) rectangle (\xS, \yB + \hR);
+\node[lbl, text width=4.55cm, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, text=green!30!black]
+  at ({0.5*(\xL+\xS)}, \yB + 0.5*\hR) {\textbf{Local integral \mbox{$p$-adic}}\\ \textbf{Hodge theory}\\ all \mbox{$p \ge 2$}, arb.\ ramif.\ {[}BMS18, CK19{]}};
+
+\fill[priorfill] (\xG, \yB) rectangle (\xP, \yB + \hR);
+\fill[priorpat]  (\xG, \yB) rectangle (\xP, \yB + \hR);
+\fill[openfill]  (\xP, \yB) rectangle (\xR, \yB + \hR);
+\draw[rowbox]    (\xG, \yB) rectangle (\xR, \yB + \hR);
+\draw[green!45!black, line width=0.7pt] (\xP, \yB) -- (\xP, \yB + \hR);
+\node[lbl, text width=2.44cm, align=center, fill=white, fill opacity=0.93, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt, text=green!30!black]
+  at ({0.5*(\xG+\xP)}, \yB + 0.5*\hR) {\textbf{Prior (Betti side)}\\ intrinsic, poly.\ in\\ \mbox{$[E_0(b):\mathbb{Q}]$}};
+\node[lbl, text width=5.65cm, align=center, text=black!82] at ({0.5*(\xP+\xR)}, \yB + 0.5*\hR)
+  {\textbf{OPEN:} Global degree-free transfer\\ for arbitrary tensor degree \mbox{$l \ge 1$}\\ as \mbox{$[E_0(b):\mathbb{Q}] \to \infty$}};
+
+\node[rowlbl, text width=2.20cm, align=right, text=green!30!black] at (\xL - 0.14, \yC + 0.5*\hR)
+  {This paper\\ {\normalfont\scriptsize (Thm.~1.1 \&}\\ {\normalfont\scriptsize Cor.~1.2)}};
+\fill[newfill]   (\xL, \yC) rectangle (\xS, \yC + \hR);
+\fill[newhatch]  (\xL, \yC) rectangle (\xS, \yC + \hR);
+\draw[green!35!black, line width=1.0pt] (\xL, \yC) rectangle (\xS, \yC + \hR);
+\node[lbl, text width=4.55cm, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.4pt, rounded corners=1.5pt, text=green!28!black]
+  at ({0.5*(\xL+\xS)}, \yC + 0.5*\hR) {\textbf{ALL primes \mbox{$p \ge 2$}, arb.\ ramif.}\\ all bad-reduction models\\ (level-$3$/$4$ covers {[}PdJ95{]})};
+
+\fill[newfill]   (\xG, \yC) rectangle (\xR, \yC + \hR);
+\fill[newhatch]  (\xG, \yC) rectangle (\xR, \yC + \hR);
+\draw[green!35!black, line width=1.0pt] (\xG, \yC) rectangle (\xR, \yC + \hR);
+\node[lbl, text width=8.25cm, align=center, fill=white, fill opacity=0.96, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, text=green!26!black]
+  at ({0.5*(\xG+\xR)}, \yC + 0.5*\hR)
+  {\mbox{\textbf{PROVED (Thm.~1.1):} each fixed $\mathcal{T}$ ($l \ge 1$), all $[E_0(b):\mathbb{Q}]$}\\[1.5pt]
+   \mbox{$h(1, \tau_{\mathrm{dR}}) \le C\bigl(1 + h(b) + \log N + \log(1 + B)\bigr)$ \scriptsize($C=C(\mathcal{T})$)}\\[1.5pt]
+   \mbox{\scriptsize Cor.~1.2 (projectors): $h(1, e_{W,\mathrm{dR}}) \le C'(1 + h(b) + \log N)$}};
+
+\draw[black!45, line width=0.55pt] (\xS + 0.11, \yC - 0.14) -- (\xS + 0.11, \yA + \hR + 0.14);
+\draw[black!45, line width=0.55pt] (\xG - 0.11, \yC - 0.14) -- (\xG - 0.11, \yA + \hR + 0.14);
+
+\draw[->, line width=0.9pt, black!55] (1.35, \yA - 0.06) -- (1.35, \yB + \hR + 0.08);
+\draw[->, line width=0.9pt, green!40!black] (1.35, \yB - 0.06) -- (1.35, \yC + \hR + 0.08);
+
+\draw[line width=0.7pt] (\xL, \yC - 0.18) -- (\xS, \yC - 0.18);
+\draw ({0.5*(\xL+\xM)}, \yC - 0.18) -- ({0.5*(\xL+\xM)}, \yC - 0.28);
+\node[anchor=north, font=\scriptsize, align=center] at ({0.5*(\xL+\xM)}, \yC - 0.28) {$p \le w(l)+1$, wild,\\ bad models};
+\draw ({0.5*(\xM+\xS)}, \yC - 0.18) -- ({0.5*(\xM+\xS)}, \yC - 0.28);
+\node[anchor=north, font=\scriptsize, align=center] at ({0.5*(\xM+\xS)}, \yC - 0.28) {good unram.\\ $p > w(l) + 1$};
+
+\draw[line width=0.7pt] (\xG, \yC - 0.18) -- (\xR, \yC - 0.18);
+\draw ({0.5*(\xG+\xP)}, \yC - 0.18) -- ({0.5*(\xG+\xP)}, \yC - 0.28);
+\node[anchor=north, font=\scriptsize, align=center] at ({0.5*(\xG+\xP)}, \yC - 0.28) {Betti side,\\ poly.\ in deg.};
+\draw ({0.5*(\xP+\xR)}, \yC - 0.18) -- ({0.5*(\xP+\xR)}, \yC - 0.28);
+\node[anchor=north, font=\scriptsize, align=center] at ({0.5*(\xP+\xR)}, \yC - 0.28) {each fixed tensor construction ($l \ge 1$),\\ unbounded field degree $[E_0(b):\mathbb{Q}] \to \infty$};
+
+\begin{scope}[shift={(1.48, -0.78)}]
+  \draw[gray!50, rounded corners=2pt, fill=white] (0, 0) rectangle (14.25, 0.58);
+  \fill[exclfill] (0.22, 0.15) rectangle (0.82, 0.43);
+  \fill[exclpat]  (0.22, 0.15) rectangle (0.82, 0.43);
+  \draw[red!70!black, line width=0.5pt] (0.22, 0.15) rectangle (0.82, 0.43);
+  \node[anchor=west, font=\scriptsize] at (0.94, 0.29) {Excluded};
+
+  \fill[openfill] (2.90, 0.15) rectangle (3.50, 0.43);
+  \draw[gray!60, line width=0.5pt] (2.90, 0.15) rectangle (3.50, 0.43);
+  \node[anchor=west, font=\scriptsize] at (3.62, 0.29) {Open};
+
+  \fill[priorfill] (5.20, 0.15) rectangle (5.80, 0.43);
+  \fill[priorpat]  (5.20, 0.15) rectangle (5.80, 0.43);
+  \draw[green!45!black, line width=0.5pt] (5.20, 0.15) rectangle (5.80, 0.43);
+  \node[anchor=west, font=\scriptsize] at (5.92, 0.29) {Prior local / partial};
+
+  \fill[newfill]  (9.45, 0.15) rectangle (10.05, 0.43);
+  \fill[newhatch] (9.45, 0.15) rectangle (10.05, 0.43);
+  \draw[green!35!black, line width=0.6pt] (9.45, 0.15) rectangle (10.05, 0.43);
+  \node[anchor=west, font=\scriptsize] at (10.17, 0.29) {\textbf{Proved here} (Thm.~1.1)};
+\end{scope}
+
+\end{tikzpicture}}
+\caption{Chronological progress on local prime/ramification coverage (left) and global Betti-to-de Rham coordinate height bounds (right) for fixed-degree absolute Hodge tensors $\tau$ (with Betti denominator $N$ and polarized Hodge norm $\le B$) on a polarized abelian scheme $\calA \to U$ over $E_0$. Here $h(b)$ is the Weil height of $b \in U(\overline{\Q})$ and $h(1, \tau_{\dR})$ is the Weil height of the algebraic de Rham coordinates of $\tau$. Top: in 1982, Deligne \cite{Del82} proved algebraicity of $\tau_{\dR}$, while Fontaine--Laffaille \cite{FL82} gave local integral control only at unramified good primes $p > w(l) + 1$ (where the weight $w(l)$ grows with the tensor degree $l$). Middle: 1993--2026 brought polynomial-in-degree intrinsic Betti/discriminant bounds \cite{MW93,GR14,BBDU26} and prime-/ramification-free local integral $p$-adic Hodge theory \cite{BMS18,CK19}, leaving global degree-free transfer for fixed tensor constructions open. Bottom: for each fixed tensor construction $\calT$ (with $C$ allowed to depend on the family, frames, and $\calT$), Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} cover all $p \ge 2$, all ramification, and all $[E_0(b) : \Q]$ with no degree dependence.}
+\label{fig:before-after}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of prior arithmetic complexity bounds and integral $p$-adic comparisons for Hodge tensors on abelian varieties with Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors}.}
+\label{tab:before-after}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule
+\textbf{Aspect} & \textbf{Best prior result} & \textbf{New result (this paper)} \\
+\midrule
+\textbf{Field degree $[E_0(b) : \Q]$} &
+Effective isogeny/polarization bounds \cite{MW93,GR14} and principally polarized Betti discriminant / projector-denominator bounds \cite[Thms.~4.1, 4.5]{BBDU26} grow polynomially in $[E_0(b) : \Q]$. &
+\textbf{Degree-free coordinate transfer:}\newline \mbox{\small $h(1, \tau_{\dR}) \le C(1 + h(b) + \log N + \log(1+B))$}\newline with $C$ independent of $[E_0(b) : \Q]$ (Theorem~\ref{thm:main}). \\
+\addlinespace[4pt]
+\textbf{Small primes \& ramification} &
+Classical integral comparisons \cite{FL82} exclude $p \le \text{weight}+1$, wild ramification, and bad reduction; \cite{Kis10,KMP16} treat good-reduction Shimura tensors locally; \cite{BMS18,CK19} cover all local primes. &
+\textbf{Global coverage for all $p \ge 2$:} exact $\theta$-specialization of $\Ainf$-cohomology directly on stable curve models \cite[Thm.~8.7, (8.7.1)]{CK19} over level-$3$/$4$ covers \cite{PdJ95}. \\
+\addlinespace[4pt]
+\textbf{Tensor degree \& projectors} &
+Intrinsic Betti/discriminant bounds exist \cite{MW93,GR14,BBDU26}; no uniform degree-free de Rham coordinate height bound for fixed tensor degree $l \ge 1$ or varying Hodge projectors. &
+\textbf{Each fixed tensor construction ($l \ge 1$)} in explicit algebraic de Rham coordinates ($C = C(\calT)$), including uniform constants for varying orthogonal Hodge projectors (Corollary~\ref{cor:projectors}). \\
+\addlinespace[4pt]
+\textbf{Foundations} &
+Global intrinsic bounds grow with field degree \cite{MW93,GR14,BBDU26}; classical integral comparisons assume good reduction and low weight \cite{FL82}. &
+Built from established algebraic, Hodge-theoretic, and integral $p$-adic tools \cite{Del70,Del82,Bla94,And96,Sch13,BMS18,CK19,PdJ95}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main results}
+\label{subsec:main-results}
+
+Let $U$ be an affine algebraic variety over a number field $E_0$ equipped with a fixed closed embedding $U \hookrightarrow \mathbb{A}^s_{E_0}$, so that each algebraic point $b \in U(\overline{\Q})$ has affine coordinates $(b_1, \dots, b_s)$ (for a general quasi-projective variety covered by finitely many affine charts, the results below apply chart by chart with the corresponding chart height). Let $\calA \to U$ be a smooth polarized abelian scheme, and let $\calH := H^1_{\dR}(\calA/U)$ be equipped with a fixed algebraic frame. We consider any fixed tensor construction $\calT$ built from $\calH$, its dual $\calH^\vee$, Tate lines $\Q(m)$, and constant rational vector spaces with fixed bases, allowing finite direct sums and images of fixed tensor-algebraic or horizontal motivated rational projectors (such as symmetrizers and polarization contractions), equipped with the induced algebraic de Rham tensor coordinates. Following Deligne's convention \cite{Del82}, we normalize $\Z(m)_B := (2\pi i)^m \Z$ and take $1 \in \Q(m)_{\dR}$ as the algebraic de Rham basis.
+
+For any point $b \in U(\overline{\Q})$ with a chosen complex embedding, let $\calT_{B,b}$ denote the corresponding rational Betti tensor space built from $H^1(\calA_b(\C), \Q)$, containing the integral Betti lattice built from $H^1(\calA_b(\C), \Z)$, its dual lattice, $\Z(m)_B$, and fixed constant lattices (for a rational summand, taking its intersection with the ambient integral lattice). The polarization on $\calA_b$ induces a polarization form $Q$ on each pure tensor summand of $\calT_{B,b}$ (extended orthogonally across direct summands and fixed constant bases; on a pure summand of nonzero weight $w$, $Q$ carries the standard Tate factor $(2\pi i)^{-w}$ and sign normalization making $H$ positive definite, while on weight-$0$ tensors this factor is $1$) and a positive-definite Hermitian Hodge metric $H(x,y) := Q(C_{\Weil} x, \bar{y})$ on $\calT_{B,b} \otimes \C$, where $C_{\Weil}$ is the Weil operator acting as $i^{p-q}$ on the $(p,q)$-summand; we set $\|\tau\|_{\Hod} := H(\tau, \tau)^{1/2}$. Changing the abelian scheme by a fixed rational isogeny or changing the fixed algebraic frame on $U$ modifies the induced coordinate heights by at most an additive error $O(1 + h(b))$, absorbed into the constant $C$ of Theorem~\ref{thm:main}.
+
+Throughout, $h$ denotes the absolute logarithmic Weil height on affine coordinates with an initial $1$: for $x = (x_1, \dots, x_r) \in \overline{\Q}^r$ lying in a number field $E$,
+\[
+h(1, x) \;:=\; \frac{1}{[E : \Q]} \sum_{w \in M_E} [E_w : \Q_w] \log \max\bigl\{1,\, |x_1|_w, \dots, |x_r|_w\bigr\},
+\]
+where $M_E$ is the set of places of $E$ (with $\Q_w = \Q_p$ for $w \mid p$ and $\Q_w = \R$ for $w \mid \infty$), normalized so that $|p|_w = p^{-1}$ for $w \mid p$ and $|\cdot|_w$ is the standard complex absolute value for $w \mid \infty$. Likewise, $h(b) := h(1, b_1, \dots, b_s)$ for $b \in U(\overline{\Q})$, and $h(1, \tau_{\dR})$ evaluates $h(1, \cdot)$ on the coordinate vector of $\tau_{\dR}$ in the induced algebraic frame of $\calT$.
+
+\begin{theorem}[Universal degree-free height bound for absolute Hodge tensors]
+\label{thm:main}
+Let $\calA \to U$ be a smooth polarized abelian scheme over an affine variety $U \hookrightarrow \mathbb{A}^s_{E_0}$ over a number field $E_0$ with a fixed algebraic de Rham frame of $\calH = H^1_{\dR}(\calA/U)$, and let $\calT$ be any fixed tensor construction as above. There exists a constant $C > 0$, depending only on the fixed family, embeddings, frames, and tensor construction, with the following property. For every algebraic point $b \in U(\overline{\Q})$ with a chosen complex embedding and every rational Hodge tensor $\tau \in \calT_{B,b}$ of Hodge type $(0,0)$ in the fiber over $b$ whose Betti denominators divide an integer $N \ge 1$ and whose polarized tensor Hodge norm satisfies $\|\tau\|_{\Hod} \le B$, the de Rham realization $\tau_{\dR}$ has algebraic coordinates satisfying
+\begin{equation}
+\label{eq:main-bound}
+h(1, \tau_{\dR}) \;\le\; C\bigl(1 + h(b) + \log N + \log(1 + B)\bigr),
+\end{equation}
+with no dependence on the field degree $[E_0(b) : \Q]$. Moreover, if the $\ell$-adic \'etale realization $\tau_{\et}$ at a single prime $\ell$ is invariant under the absolute Galois group of a subfield $F \subseteq \overline{\Q}$ containing $E_0(b)$, then the coordinates of $\tau_{\dR}$ lie in $F$.
+\end{theorem}
+
+The main point of \eqref{eq:main-bound} is that it controls \emph{all} algebraic de Rham coordinates simultaneously---including their common scale, not merely their projective ratios---with no dependence on $[E_0(b) : \Q]$ and no exclusions at small primes or wildly ramified places. In applications to Mumford--Tate groups and transcendence of periods, one frequently needs uniform height bounds for projectors onto \emph{varying} rational sub-Hodge structures inside a fixed pure tensor space (of arbitrary fixed weight). Because the endomorphism bundle $\End(\calT) = \calT \otimes \calT^\vee$ is pure of weight $0$ and the polarized Hodge norm of an orthogonal projector equals the square root of its rank, Theorem~\ref{thm:main} immediately eliminates the $\log(1 + B)$ term.
+
+\begin{corollary}[Uniform degree-free height bound for orthogonal Hodge projectors]
+\label{cor:projectors}
+In the setting of Theorem~\ref{thm:main}, let $\calT$ be a fixed polarizable pure tensor construction (of any fixed pure weight) on $\calA \to U$. There exists a constant $C' > 0$, depending only on the fixed family, embeddings, frames, and $\calT$, such that for every $b \in U(\overline{\Q})$ with a chosen complex embedding and every rational sub-Hodge structure $W \subseteq \calT_{B,b}$ whose orthogonal Hodge projector $e_W \in \End(\calT_{B,b})$ has Betti denominators dividing an integer $N \ge 1$, the algebraic de Rham realization $e_{W,\dR}$ satisfies
+\begin{equation}
+\label{eq:proj-bound}
+h(1, e_{W,\dR}) \;\le\; C'\bigl(1 + h(b) + \log N\bigr),
+\end{equation}
+where $C'$ is independent of both $[E_0(b) : \Q]$ and the varying sub-Hodge structure $W$ (which enters only through the Betti denominator $N$ of $e_W$).
+\end{corollary}
+
+\subsection{Strategy of proof and organization}
+\label{subsec:strategy}
+
+The core obstacle to a degree-free global height bound is that even a single factor of $(\zeta_p - 1)^{-1}$ (for a primitive $p$-th root of unity $\zeta_p$) per finite prime $p$ would rule out any finite bound, since such losses at every prime would add up to $\sum_p \log(|\zeta_p - 1|_p^{-1}) = \sum_p \frac{\log p}{p-1} = +\infty$. Similarly, any loss depending on the ramification index or bad-reduction thickness would destroy degree independence. Our proof overcomes these obstacles in four steps (summarized in Figure~\ref{fig:pipeline}):
+\begin{enumerate}
+\item \emph{Reduction to a fixed Bertini curve family (\S\ref{sec:curve-reduction}):} After Noetherian reduction and polarization balancing on each pure weight-$0$ summand, we pass to a single fixed smooth complete-intersection curve family $C \subset \calA^2$ of genus $a_C \ge 2$ over $U$ (even when $\dim \calA/U = 1$). Hard Lefschetz provides a horizontal left inverse $q$ to $j \colon H^1(\calA) \hookrightarrow H^1(C)$, replacing any balanced endomorphism $u$ of $H^1(\calA_b)^{\otimes l}$ by $\widetilde{u} = j^{\otimes l} u\, q^{\otimes l}$ on $H^1(C_b)^{\otimes l}$ at fixed integral and height cost.
+\item \emph{Direct rational $p$-adic comparison for motivated cycles (\S\ref{sec:rational-comp}):} Using Andr\'e's motivated-cycle theorem \cite[Theorem~0.6.2]{And96} and an explicit verification of Blasius's comparison \cite{Bla94} for Scholze's $p$-adic de Rham isomorphism \cite[Theorems~7.11 and~8.4]{Sch13} (identified with \cite[(6.7.2)]{CK19} over any semistable model), we show that this comparison carries $\widetilde{u}_{\et}$ to $\widetilde{u}_{\dR}$ over Fontaine's period ring $\BdR$ (Lemma~\ref{lem:rat-comp}).
+\item \emph{Integral log-de Rham control via $\Ainf$-cohomology and proper level-$3$/$4$ covers (\S\ref{sec:finite-places}):} On any stable model $\calX/\calO_K$ of $C_b$ at any prime $p \ge 2$ (after an unramified extension splitting the nodes, so that every node has local equation $xy = a$ with nonzero nonunit $a$), the local generalized semistable criterion \cite[Theorem~8.7 and (8.7.1)]{CK19} applies directly to $\calX$ without blowing up, identifying the log-de Rham cohomology with the degree-$1$ hypercohomology lattice $L_{\calX}$ of $[\calO_\calX \xrightarrow{d} \omega_{\calX/\calO_K}]$. Applying the Breuil--Kisin--Fargues (BKF) equivalence and the exact $\theta$-specialization identity \cite[Proposition~8.4 and Theorem~8.7]{CK19} (with the literal Fontaine map $\theta$, incurring zero $(\zeta_p - 1)$ loss) proves that $cN\,\widetilde{u}_{\dR}$ preserves $L_{\calX}^{\otimes l}$ integrally over $\calO_K$ (Lemma~\ref{lem:integral-lattice}). Pulling back the universal stable curve over proper normalized abelian level-$3$ and level-$4$ covers of $\overline{\calM}_{a_C}$ \cite[Remark~2.3.7]{PdJ95} compares $L_\calX$ to the fixed algebraic frame uniformly at every finite place $v \nmid \infty$, yielding $\max(1, \|\tau_{\dR}\|_v) \le |c_1 N|_v^{-1} H_v(b)^{c_2}$ (Proposition~\ref{prop:finite-bound}).
+\item \emph{Archimedean boundary growth and global Weil height sum (\S\ref{sec:archimedean}):} Over $\C$, passing to a simple normal crossings (SNC) resolution whose boundary equals the hyperplane at infinity $X_0 = 0$, combining Deligne's regular-singular logarithmic transport \cite{Del70} with the disk Schwarz lemma into Siegel upper half-space and Cartan Hodge-metric transport yields $\max(1, \|\tau_{\dR}\|_v) \le C_\infty(1 + B) H_v(b)^{C_\infty}$ at every archimedean place $v \mid \infty$ (Proposition~\ref{prop:arch-bound}). Summing the weighted logarithms over all places cancels $[E : \Q]$ identically (leaving zero dependence on $[E_0(b) : \Q]$), completing the proofs of Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors}.
+\end{enumerate}
+
+Section~\ref{sec:discussion} discusses consequences and open questions.
+
+\section{Tensor Normalization and Reduction to a Fixed Bertini Curve Family}
+\label{sec:curve-reduction}
+
+We begin by establishing algebraicity and Galois descent of $\tau_{\dR}$, performing Noetherian and polarization reductions, and embedding $H^1(\calA)$ as a horizontal direct summand of the cohomology of a single fixed complete-intersection curve family.
+
+\subsection{Absolute Hodge realizations, Galois descent, and invariance of Hodge norms}
+\label{subsec:abs-hodge}
+
+Let $b \in U(\overline{\Q})$ with a chosen complex embedding, and let $\tau \in \calT_{B,b}$ be a rational Hodge tensor of type $(0,0)$ with Betti denominators dividing $N \ge 1$ and polarized Hodge norm $\|\tau\|_{\Hod} \le B$. By Deligne's theorem on Hodge cycles on abelian varieties \cite[Proposition~2.9, Remark~2.10, and Theorem~2.11]{Del82}, applied to powers of $\calA_b$ via the K\"unneth isomorphism and the polarization, the Hodge tensor $\tau$ is absolute Hodge. In particular, its de Rham realization $\tau_{\dR}$ is algebraic over $\overline{\Q}$.
+
+At a fixed fiber $\calA_b$, the space of simultaneous rational realizations of absolute Hodge classes injects into any single $\ell$-adic \'etale realization by Betti--\'etale comparison. Since the family $\calA \to U$ and the algebraic frame are defined over $E_0$, the framed fiber is defined over every subfield $F \subseteq \overline{\Q}$ containing $E_0(b)$. Consequently, if $\tau_{\et}$ at a single prime $\ell$ is invariant under $\operatorname{Gal}(\overline{\Q}/F)$, then $\tau_{\dR}$ is invariant under $\operatorname{Gal}(\overline{\Q}/F)$ and hence its coordinates in the fixed frame lie in $F$. This establishes the descent assertion of Theorem~\ref{thm:main}.
+
+Moreover, integral Betti--\'etale comparison shows that $N\tau_{\et}$ is integral in the integral $\ell$-adic tensor lattice at every prime $\ell$ (and conversely, by intersecting local lattices inside the rational Betti space). At all complex embeddings $\sigma$ of the field of definition of $(b, \tau_{\dR})$, the polarized tensor Hodge norms agree. Indeed, because $\tau$ is absolute Hodge, Deligne's theorem \cite[Theorem~2.11]{Del82} guarantees that every conjugate $\tau^\sigma$ remains rational (hence real) and of Hodge type $(0,0)$ on $\calA_b^\sigma$, so $C_{\Weil}$ and complex conjugation act trivially at every complex embedding. Thus $\|\tau^\sigma\|_{\Hod}^2 = H(\tau^\sigma, \tau^\sigma) = Q(\tau^\sigma, \tau^\sigma)$. Because the induced polarization $Q$ on $\calT$ is itself absolute Hodge (under Deligne's Tate normalization $\Z(m)_B = (2\pi i)^m \Z$), the contraction $Q(\tau, \tau) \in \Q(0) = \Q$ agrees with the de Rham contraction $Q_{\dR}(\tau_{\dR}, \tau_{\dR}) \in \Q$, which is fixed by every $\sigma \in \operatorname{Aut}(\C)$; hence every conjugate satisfies $\|\tau^\sigma\|_{\Hod} = \|\tau\|_{\Hod} \le B$.
+
+\subsection{Noetherian reduction and balanced endomorphism form}
+\label{subsec:balancing}
+
+Replacing $U$ by its reduced subscheme $U_{\mathrm{red}}$ does not change $U(\overline{\Q})$ or the height $h(b)$. By Noetherian induction on $U$, it suffices to prove \eqref{eq:main-bound} over a smooth, geometrically integral, dense open subset of each irreducible component of $U$ (with the $0$-dimensional base case treated identically, having empty boundary in \S\ref{sec:archimedean}), allowing a fixed finite extension of the ground field $E_0$. Shrinking to principal affine opens and adjoining the reciprocals of the defining functions re-embeds $U$ as a closed affine variety whose new coordinate height $h(b')$ satisfies $h(b') = O(1 + h(b))$ by the standard height inequalities for fixed rational functions; the same observation applies to any fixed algebraic change of coordinates below. We may also assume that the relative abelian dimension $g = \dim(\calA/U)$ is positive, because constant rational tensors alone satisfy \eqref{eq:main-bound} directly from the definition of the Weil height (with $O(1 + h(b))$ for any fixed algebraic frame change).
+
+We next reduce the finite-place analysis from an arbitrary tensor construction $\calT$ to balanced endomorphisms of tensor powers of $H^1$. Since a Hodge tensor of type $(0,0)$ necessarily lies in the pure weight-$0$ summands of $\calT$, we may discard all summands of nonzero weight. Projecting onto the fixed basis of any constant rational factor reduces to finitely many pure weight-$0$ tensor words without constant slots, which we bound separately. Write $H$ for $H^1(\calA/U)$ in any cohomology realization. Each pure weight-$0$ tensor word $H^{\otimes a} \otimes (H^\vee)^{\otimes b_0}(m)$ satisfies the weight balance $a - b_0 = 2m$. Under Deligne's Tate normalization, the polarization on $\calA/U$ identifies $H^\vee$ with $H(1)$ up to a fixed isogeny with algebraic de Rham matrices over $U$. Converting $m$ factors of $H$ to dual factors if $m \ge 0$, or $-m$ dual factors to $H$ if $m < 0$, transforms the word into a balanced endomorphism space $\End(H^{\otimes l}) = H^{\otimes l} \otimes (H^\vee)^{\otimes l}$ for a fixed integer $l \ge 0$ depending only on the summand. These conversions, their inverses, and any fixed tensor-algebraic or horizontal motivated projector have fixed integral Betti denominators and algebraic de Rham matrices over $U$ of height $O(1 + h(b))$. Thus, working summand by summand after replacing $N$ by $c_0 N$ for a fixed integer $c_0 \ge 1$, the finite-place denominator bound reduces to a balanced endomorphism $u \in \End(H^1(\calA_b)^{\otimes l})$ of Hodge type $(0,0)$ (whose algebraic de Rham conversion back to $\calT$ extends regularly across the proper integral models in Proposition~\ref{prop:finite-bound} after clearing a fixed integer and a fixed power of the homogenizing coordinate), while the archimedean estimate of Proposition~\ref{prop:arch-bound} is proved directly on $\calT$.
+
+\subsection{Reduction to a fixed Bertini complete-intersection curve family}
+\label{subsec:bertini}
+
+Over the function field $E_0(U)$ of $U$, take a smooth, geometrically connected complete-intersection curve $C$ cut out in the fiber square $\calA^2 = \calA \times_U \calA$ by sufficiently ample hyperplane sections of an actual ample line bundle representing a fixed positive multiple of the product polarization (for instance, pulling back the normalized Poincar\'e bundle along the polarization gives twice its class). Working in $\calA^2$ (of relative dimension $2g \ge 2$) and choosing the sections sufficiently ample guarantees by Bertini's theorem and adjunction that $C$ has genus $a_C \ge 2$ even when $g = 1$. Spreading $C$ and its closed immersion $C \hookrightarrow \calA^2$ over a smaller dense principal affine open of $U$ on which $H^1_{\dR}(C/U)$ is free (and continuing by Noetherian induction on the complement), we obtain a smooth projective curve family $C \to U$ of constant genus $a_C \ge 2$, a fixed algebraic frame of $H^1_{\dR}(C/U)$, and the composite morphism $\pi_1|_C \colon C \hookrightarrow \calA^2 \xrightarrow{\pi_1} \calA$ to the first factor.
+
+Pullback along $\pi_1|_C$ yields a morphism of variations of Hodge structure (and of de Rham and \'etale local systems)
+\begin{equation}
+\label{eq:j-map}
+j \colon H^1(\calA) \longrightarrow H^1(C).
+\end{equation}
+Let $\lambda \in H^2(\calA)(1)$ be the polarization class on $\calA/U$. The restriction of the cup-product pairing $P_C$ on $H^1(C)$ to $H^1(\calA^2)$ is given by integration against the complete-intersection class $[C]$, which is a fixed positive rational multiple of the $(2g-1)$-st power of the product polarization on $\calA^2$. The two K\"unneth summands $H^1(\calA) \oplus H^1(\calA)$ are orthogonal under this pairing, and on the first summand $P_C(j(\alpha), j(\beta)) = \kappa \int_{\calA} \alpha \cup \beta \cup \lambda^{g-1}$ for a fixed rational constant $\kappa > 0$. By the hard Lefschetz theorem, the Lefschetz operator $L_\lambda^{g-1} \colon H^1(\calA) \xrightarrow{\sim} H^{2g-1}(\calA)(g-1)$ is an isomorphism, so the composition
+\begin{equation}
+\label{eq:q-map}
+q \;:=\; \kappa^{-1} (L_\lambda^{g-1})^{-1} \circ (\pi_1|_C)_* \colon H^1(C) \longrightarrow H^1(\calA)
+\end{equation}
+satisfies $q \circ j = \mathrm{id}_{H^1(\calA)}$ (equivalently, $q$ is obtained by composing the dual $j^\vee(-1) \colon H^1(C) \xrightarrow{\sim} H^1(C)^\vee(-1) \to H^1(\calA)^\vee(-1)$ with the inverse of the pairing isomorphism $H^1(\calA) \xrightarrow{\sim} H^1(\calA)^\vee(-1)$ defined by $P_C(j(\cdot), j(\cdot))$). Both $j$ and $q$ are horizontal morphisms over the geometrically integral base $U$; by parallel transport of integral Betti lattices over each connected manifold $U_\iota(\C)$ (taking the least common multiple of denominators over the finitely many complex embeddings $\iota$ of $E_0$), they have fixed integral denominators independent of $b$, and their matrices in our fixed algebraic frames have height $O(1 + h(b))$.
+
+For any balanced Hodge endomorphism $u \in \End(H^1(\calA_b)^{\otimes l})$ at a point $b \in U(\overline{\Q})$, define
+\begin{equation}
+\label{eq:u-tilde}
+\widetilde{u} \;:=\; j^{\otimes l} \circ u \circ q^{\otimes l} \;\in\; \End\bigl(H^1(C_b)^{\otimes l}\bigr).
+\end{equation}
+Since $q \circ j = \mathrm{id}$, the reverse composition $q^{\otimes l} \circ \widetilde{u} \circ j^{\otimes l}$ recovers $u$ identically. Consequently, to bound the finite-place denominators of $u_{\dR}$, it suffices to control the integral $p$-adic lattice for $\widetilde{u}_{\dR}$, whose \'etale realization $\widetilde{u}_{\et}$ has denominators dividing $cN$ for a fixed integer $c \ge 1$ depending only on the family.
+
+\section{Rational \texorpdfstring{$p$}{p}-Adic Comparison for Motivated Cycles}
+\label{sec:rational-comp}
+
+Fix a prime $p \ge 2$, let $K/\Q_p$ be a finite extension, let $\Cp$ be the completed algebraic closure of $K$, and let $\BdRp \subset \BdR$ denote Fontaine's $p$-adic de Rham period rings attached to $\Cp$. Before invoking integral log-de Rham comparison in \S\ref{sec:finite-places}, we verify directly that Scholze's rational $p$-adic de Rham comparison isomorphism \cite[Theorems~7.11 and~8.4]{Sch13} on $H^1(C_b)$ intertwines $\widetilde{u}_{\et}$ and $\widetilde{u}_{\dR}$.
+
+\begin{lemma}[Rational $\BdR$-comparison for $\widetilde{u}$]
+\label{lem:rat-comp}
+Let $p$ be any prime, and let $K/\Q_p$ be a finite extension containing $E_0(b)$ and the algebraic coordinates of $u_{\dR}$ (so that $(\calA_b, C_b)$ and $u_{\dR}$ are defined over $K$). Then Scholze's rational $p$-adic de Rham comparison isomorphism \cite[Theorems~7.11 and~8.4]{Sch13} on $H^1(C_b)$---which agrees with \cite[(6.7.2)]{CK19} whenever a semistable model of $C_b$ is chosen over $\calO_K$ or $\calO_{\Cp}$---carries $\widetilde{u}_{\et}$ to $\widetilde{u}_{\dR}$ on $\End\bigl(H^1(C_b)^{\otimes l}\bigr)$ after extension of scalars to $\BdR$.
+\end{lemma}
+
+\begin{proof}
+In \cite[\S6.7]{CK19}, the inverse of (6.7.1) combined with (6.2.8) is identified with Scholze's de Rham comparison \cite[Theorems~7.11 and~8.4]{Sch13}. That comparison is functorial for morphisms of smooth proper adic spaces and multiplicative with respect to cup product: the period sheaf morphisms and de Rham resolution defining it respect products, and pullback along the diagonal recovers cup product. For smooth projective varieties over $K$, we identify algebraic and rigid-analytic cohomology via proper comparison and rigid-analytic GAGA.
+
+We verify directly that Scholze's comparison satisfies Blasius's absolute-cycle compatibility \cite{Bla94} on motivated cycles. Endow the comparison on the Lefschetz line $\Q(-1) := H^2(\PP^1)$ with the normalization identifying the de Rham and \'etale realizations via their respective hyperplane classes. With this Tate normalization, the comparison preserves the twisted first Chern class (in $H^2_{\et}(-, \Q_p(1))$ and $H^2_{\dR}(-)$) of $\calO(1)$ on every projective space $\PP^r$ by functorial restriction to a line $\PP^1 \hookrightarrow \PP^r$, and hence preserves the twisted first Chern class of every line bundle on any smooth projective variety over $K$ by pullback and taking differences of very ample line bundles. After passing to a finite extension of $K$ so that all auxiliary smooth projective varieties and irreducible components of subvarieties appearing below are geometrically connected, on any geometrically connected smooth projective variety $X$ of dimension $d$, the $d$-th cup power of a very ample class has the same nonzero degree in both realizations, so the twisted top trace maps on $H^{2d}(X)$ agree. By Poincar\'e duality, adjunction to pullback yields compatibility with Gysin pushforwards between smooth projective varieties with standard Tate twists. For any closed subvariety $Z \hookrightarrow X$, taking a resolution of singularities $f \colon \widetilde{Z} \to Z \hookrightarrow X$ in characteristic zero writes $[Z] = f_*(1_{\widetilde{Z}})$, establishing compatibility with all algebraic cycle classes. Finally, because the comparison intertwines cup product with an ample hyperplane class, it preserves Lefschetz decompositions and inverse Lefschetz operators. Consequently, it preserves all \emph{motivated cycles} in the sense of Andr\'e \cite{And96}, generated by algebraic cycles, pullbacks, pushforwards, cup products, and inverse Lefschetz operators (and the final tensor identity descends back to $K$).
+
+By Andr\'e's theorem \cite[Theorem~0.6.2]{And96}, every Hodge class on $\calA_{b,\C}$ is motivated over $\C$. Spreading the finitely many auxiliary smooth projective varieties, algebraic cycles, morphisms, and polarizations of a motivated presentation over $\C$ to a smooth connected parameter variety over $\overline{\Q}$ and shrinking this base, the relative algebraic cycle classes are horizontal by topological local triviality and compatibility with restriction, and the relative Lefschetz operations are horizontal because they are defined by kernels, images, and inverses of parallel maps. Inside the constant cohomology space of the fixed target fiber $\calA_b$, the resulting motivated class is unchanged upon specializing to a $\overline{\Q}$-point of the parameter base, giving a motivated presentation over $\overline{\Q}$.
+
+By the K\"unneth isomorphism and Poincar\'e duality $H^1(\calA_b)^\vee \cong H^{2g-1}(\calA_b)(g)$, the balanced endomorphism space $\End(H^1(\calA_b)^{\otimes l}) = H^1(\calA_b)^{\otimes l} \otimes (H^1(\calA_b)^\vee)^{\otimes l}$ embeds as a K\"unneth summand of $H^{2gl}(\calA_b^{2l})(gl)$. Hence $u$ arises from a motivated cycle on $\calA_b^{2l}$, and because the endomorphism space is balanced, all Tate factors cancel identically, so the induced comparison on $\End(H^1(\calA_b)^{\otimes l})$ depends solely on the comparison on $H^1$. By \eqref{eq:j-map}--\eqref{eq:q-map}, $j$ is pullback along $\pi_1|_C$ and $q = \kappa^{-1} (L_\lambda^{g-1})^{-1} \circ (\pi_1|_C)_*$ is built from pushforward and inverse Lefschetz (with canceling Tate twists), so both $j$ and $q$ commute with Scholze's comparison. Therefore the comparison carries $\widetilde{u}_{\et} = j^{\otimes l} u_{\et} q^{\otimes l}$ to $\widetilde{u}_{\dR} = j^{\otimes l} u_{\dR} q^{\otimes l}$ over $\BdR$.
+\end{proof}
+
+\begin{remark}[Compatibility with the semistable comparison]
+\label{rem:semistable-comp}
+The semistable comparison route yields the same compatibility on the generic fiber: on a proper semistable curve model without horizontal divisor, \cite[Remark~9.6]{CK19} identifies the de Rham specialization of the semistable isomorphism with \cite[(6.7.2)]{CK19}; Gilles \cite[Theorem~1.4]{Gil23} identifies the \cite{CK19} period map with the Fontaine--Messing--Tsuji comparison; and Nizio\l{} \cite[Theorems~1.1--1.2 and Remark~1.3]{Niz20} compares the syntomic, almost \'etale, and motivic period maps with matching Hyodo--Kato identifications. Lemma~\ref{lem:rat-comp} establishes the rational $\BdR$-identity directly for Scholze's comparison \cite{Sch13}, which matches \cite[(6.7.2)]{CK19} on any stable curve model in Lemma~\ref{lem:integral-lattice}.
+\end{remark}
+
+\section{Integral Log-de Rham Control and Proper Level-\texorpdfstring{$3$/$4$}{3/4} Denominator Bounds}
+\label{sec:finite-places}
+
+We now establish uniform finite-place denominator bounds at every prime $p \ge 2$ and arbitrary ramification, first locally on a stable curve model via \cite[Theorem~8.7, (8.7.1)]{CK19} and free Breuil--Kisin--Fargues modules, and then globally over proper normalized abelian level covers of $\overline{\calM}_{a_C}$. Figure~\ref{fig:pipeline} outlines how this finite-place engine pairs with the archimedean boundary estimate of Section~\ref{sec:archimedean}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[
+  >=latex,
+  stagebox/.style={draw=black!55, rounded corners=2.5pt, fill=gray!6!white, inner sep=6pt, line width=0.65pt},
+  finbox/.style={draw=blue!55!black, rounded corners=2.5pt, fill=blue!6!white, inner sep=6pt, line width=0.70pt},
+  infbox/.style={draw=teal!60!black, rounded corners=2.5pt, fill=teal!6!white, inner sep=6pt, line width=0.70pt},
+  goalbox/.style={draw=green!42!black, rounded corners=2.8pt, fill=green!13!white, inner sep=6.5pt, line width=0.90pt},
+  arr/.style={->, line width=1.15pt, black!72}
+]
+
+\node[stagebox, text width=14.4cm, align=center, font=\footnotesize] (s1)
+  {\textbf{Stage 1 — Tensor Normalization \& Fixed Bertini Curve Retraction (\S2)}\\[3pt]
+   \mbox{Abelian fiber $\mathcal{A}_b/\overline{\mathbb{Q}}$ + Hodge tensor $\tau \xrightarrow{\text{[Del82] + pol.}}$ balanced endomorphism $u \in \operatorname{End}(H^1(\mathcal{A}_b)^{\otimes l})$}\\[2pt]
+   \mbox{Fixed Bertini curve $C \subset \mathcal{A}^2$ ($a_C \ge 2$) + Hard Lefschetz retraction $q \circ j = \mathrm{id} \Longrightarrow \widetilde{u} = j^{\otimes l} u\, q^{\otimes l}$}};
+
+\node[font=\small\bfseries, above=0.22cm of s1] (title)
+  {Proof Architecture of Theorem 1.1: Uniform Finite-Place and Archimedean Control};
+
+\node[finbox, text width=6.75cm, minimum height=6.15cm, align=center, font=\scriptsize, anchor=north west] (s2f) at ($(s1.south west) + (0, -0.58cm)$)
+  {\textbf{Stage 2a — Finite Places \mbox{$v \nmid \infty$} (\S\S3--4)}\\[4pt]
+   \textbf{Rational comparison (Lemma 3.1):}\\
+   Andr\'e motivated cycles {[}And96{]} + Blasius {[}Bla94{]}\\
+   \mbox{$\Longrightarrow$ {[}Sch13{]} / {[}CK19, (6.7.2){]}: $\widetilde{u}_{\text{\'et}} \mapsto \widetilde{u}_{\mathrm{dR}}$}\\[5pt]
+   \textbf{Integral BKF $\theta$-specialization (Lemma 4.1):}\\
+   Stable model $\mathcal{X}_{R'}$ (nodes $xy = a$, any nonunit $a$);\\
+   {[}CK19, Prop.~8.4 \& Thm.~8.7, (8.7.1){]} directly on $\mathcal{X}_{R'}$\\
+   \mbox{$\Longrightarrow$ exact $\theta$-spec., zero $(\zeta_p - 1)$ loss at all $p \ge 2$}\\[5pt]
+   \textbf{Proper level-$3$/$4$ covers (Prop.~4.2):}\\
+   Level-$3$/$4$ covers of $\overline{\mathcal{M}}_{a_C}$ over \mbox{$\mathbb{Z}[1/3], \mathbb{Z}[1/2]$} {[}PdJ95{]}\\
+   \mbox{$\to$ models $Y_3/\mathcal{O}_{E_0'}[1/3],\, Y_4/\mathcal{O}_{E_0'}[1/2]$}\\
+   \mbox{$\Longrightarrow \max(1, \|\tau_{\mathrm{dR}}\|_v) \le |c_1 N|_v^{-1} H_v(b)^{c_2}$}};
+
+\node[infbox, text width=6.75cm, minimum height=6.15cm, align=center, font=\scriptsize, anchor=north east] (s2i) at ($(s1.south east) + (0, -0.58cm)$)
+  {\textbf{Stage 2b — Archimedean Places \mbox{$v \mid \infty$} (\S5)}\\[4pt]
+   \textbf{SNC boundary resolution:}\\
+   Smooth projective resolution of $\overline{U}$ over $\mathbb{C}$\\
+   with SNC boundary \mbox{$t_1 \cdots t_a = 0$} on \mbox{$X_0 = 0$}\\[5pt]
+   \textbf{Regular-singular transport {[}Del70{]}:}\\
+   Logarithmic Gauss--Manin extension on sectors\\
+   $\Longrightarrow$ algebraic-to-flat frame change grows\\
+   at most polynomially in \mbox{$\prod_{i=1}^a |t_i|^{-1}$}\\[5pt]
+   \textbf{Siegel-space Schwarz contraction (Prop.~5.1):}\\
+   Disk Schwarz lemma bounds Siegel distance by\\
+   \mbox{$C_1\bigl(1 + \sum_{i=1}^a \log(1 + |\log|t_i||)\bigr)$}; Cartan transport\\
+   \mbox{$\Longrightarrow \max(1, \|\tau_{\mathrm{dR}}\|_v) \le C_\infty(1 + B) H_v(b)^{C_\infty}$}};
+
+\path let \p1=(s2f.south), \p2=(s2i.south), \p3=(s1.south) in
+  node[goalbox, text width=14.4cm, align=center, font=\footnotesize, anchor=north] (s3) at (\x3, {min(\y1,\y2) - 0.58cm})
+  {\textbf{Stage 3 — Global Weighted Weil Height Sum (\S5): Complete Degree Independence}\\[3pt]
+   Summing \mbox{$\frac{[E_v : \mathbb{Q}_v]}{[E : \mathbb{Q}]} \log \max(1, \|\tau_{\mathrm{dR}}\|_v)$} over all places\\
+   cancels \mbox{$[E : \mathbb{Q}]$} identically (zero dependence on \mbox{$[E_0(b) : \mathbb{Q}]$}):\\[3.5pt]
+   \mbox{$h(1, \tau_{\mathrm{dR}}) \le C\bigl(1 + h(b) + \log N + \log(1 + B)\bigr)$}\\[2pt]
+   \mbox{\scriptsize Corollary 1.2 (varying sub-Hodge structure $W \subseteq \mathcal{T}_{B,b}$): $\;h(1, e_{W,\mathrm{dR}}) \le C'\bigl(1 + h(b) + \log N\bigr)$}};
+
+\draw[arr] (s1.south -| s2f.north) -- (s2f.north);
+\draw[arr] (s1.south -| s2i.north) -- (s2i.north);
+\draw[arr] (s2f.south) -- (s3.north -| s2f.south);
+\draw[arr] (s2i.south) -- (s3.north -| s2i.south);
+
+\end{tikzpicture}}
+\caption{Proof architecture of Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors}. Stage~1 reduces an arbitrary fixed-degree Hodge tensor to a balanced endomorphism $\widetilde{u}$ on the fixed Bertini curve family $C \subset \calA^2$ (\S\ref{sec:curve-reduction}). Stage~2a controls every finite place $v \nmid \infty$ via motivated cycles, direct BKF $\theta$-specialization on stable curve models \cite[Theorem~8.7, (8.7.1)]{CK19}, and proper level-$3$/$4$ covers (\S\S\ref{sec:rational-comp}--\ref{sec:finite-places}). Stage~2b controls every archimedean place $v \mid \infty$ via SNC regular-singular transport and Siegel-space Schwarz contraction (\S\ref{sec:archimedean}). Summing the weighted local bounds cancels $[E : \Q]$ identically, leaving no dependence on $[E_0(b) : \Q]$.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Integral control on an arbitrary-thickness stable curve model}
+\label{subsec:stable-model}
+
+Fix a prime $p \ge 2$, and enlarge the finite extension $K/\Q_p$ of Lemma~\ref{lem:rat-comp} so that the smooth projective curve $C_b/K$ of genus $a_C \ge 2$ admits a stable model $\calX$ over the valuation ring $R := \calO_K$ (which exists by the Deligne--Mumford stable reduction theorem). Define the $R$-module
+\begin{equation}
+\label{eq:L-X}
+L_{\calX} \;:=\; \mathbb{H}^1\Bigl(\calX,\; \bigl[\calO_{\calX} \xrightarrow{\;d\;} \omega_{\calX/R}\bigr]\Bigr),
+\end{equation}
+where $d \colon \calO_\calX \to \omega_{\calX/R}$ factors through the sheaf of relative K\"ahler differentials into the relative dualizing sheaf $\omega_{\calX/R}$ (shown below to be a free $R$-lattice inside $H^1_{\dR}(C_b/K)$).
+
+\begin{lemma}[Exact integral log-de Rham preservation]
+\label{lem:integral-lattice}
+With the fixed integer $c \ge 1$ of \S\ref{subsec:bertini}, $L_{\calX}$ is a finite free $R$-lattice in $H^1_{\dR}(C_b/K)$, and the scaled endomorphism $cN\,\widetilde{u}_{\dR}$ preserves $L_{\calX}^{\otimes l}$ integrally over $R$, i.e., $cN\,\widetilde{u}_{\dR} \in \End_R(L_{\calX}^{\otimes l})$.
+\end{lemma}
+
+\begin{proof}
+Because $\calX/R$ is a proper flat curve with geometrically connected fibers of constant arithmetic genus $a_C$, the coherent cohomology modules $H^i(\calX, \calO_{\calX})$ and $H^i(\calX, \omega_{\calX/R})$ for $i = 0, 1$ are finite free $R$-modules whose formation commutes with arbitrary base change (by relative Grothendieck duality). Over the characteristic-zero generic fiber $K$, the maps on coherent cohomology induced by $d$ vanish by Hodge-to-de Rham degeneration; since the target modules are free over $R$, they vanish integrally over $R$. The hypercohomology spectral sequence therefore degenerates at $E_1$, showing that $L_{\calX}$ is a finite free $R$-lattice in $H^1_{\dR}(C_b/K)$ whose formation commutes with arbitrary base change.
+
+To invoke \cite[Theorem~8.7]{CK19} directly on the stable model, pass to a finite unramified extension $K'/K$ (with valuation ring $R' := \calO_{K'}$) splitting the residue fields and branches of all nodes of the special fiber, so that $\calX_{R'}/R'$ is proper, flat, and \'etale-locally of the form $R'[x, y]/(xy - a)$ at every node, where $a \in \mathfrak{m}_{R'} \setminus \{0\}$ is a nonzero nonunit (not necessarily a uniformizer). Crucially, \cite[(8.7.1)]{CK19} permits an arbitrary nonzero nonunit $a$ in the local semistable equation $t_0 \cdots t_r = a$; hence $\calX_{R'}/R'$ satisfies the hypotheses of \cite[Theorem~8.7]{CK19} directly without blowing up. At every node $xy = a$, the sheaf of relative logarithmic differentials $\Omega^1_{\calX_{R'}/R',\,\log}$ is generated locally by $d\log x = -d\log y$, identifying the divisorial relative log-de Rham complex canonically with $[\calO_{\calX_{R'}} \xrightarrow{d} \omega_{\calX_{R'}/R'}]$, and by properness algebraic and $p$-adically completed cohomology agree. By base change and the $E_1$-degeneration above, both $H^1_{\logdR}(\calX_{R'}/R') = L_{\calX_{R'}} = L_{\calX} \otimes_R R'$ and $H^2_{\logdR}(\calX_{R'}/R') \cong H^1(\calX_{R'}, \omega_{\calX_{R'}/R'}) \cong R'$ are finite free $R'$-modules---precisely the two freeness hypotheses of \cite[Theorem~8.7]{CK19} in degree $1$.
+
+Set $T_p := H^1_{\et}(C_{b,\overline{K}}, \Z_p)$, and consider the $\BdRp$-lattice
+\[
+\Xi \;:=\; H^1_{\dR}(C_b/K) \otimes_K \BdRp \;\subset\; T_p \otimes_{\Z_p} \BdR
+\]
+defined via the inverse of Scholze's comparison (agreeing with \cite[(6.7.2)]{CK19} on $\calX_{R'}$). Under the equivalence between free Breuil--Kisin--Fargues (BKF) modules over $\Ainf = W(\calO_{\Cp}^\flat)$ (the Witt vectors of the tilt $\calO_{\Cp}^\flat$) and pairs consisting of a finite free $\Z_p$-module and a $\BdRp$-lattice in its $\BdR$-base change \cite[\S\S8.2--8.5 and Proposition~8.4]{CK19} (building on \cite{BMS18}), let $\frakM$ denote the free BKF module corresponding to $(T_p, \Xi)$. This equivalence is symmetric monoidal (respecting tensor products and duals): on the \'etale side by tensoring trivializations over $W(\Cp^\flat)$ and taking Frobenius invariants, and on the de Rham side by base change to $\BdRp$, compatibly inside the common $\BdR$-space.
+
+By \S\ref{subsec:bertini}, $cN\,\widetilde{u}_{\et}$ preserves $T_p^{\otimes l}$. Because the matrix of $cN\,\widetilde{u}_{\dR}$ is defined over $K \subset \BdRp$, it preserves $\Xi^{\otimes l}$. By Lemma~\ref{lem:rat-comp}, the pair $(cN\,\widetilde{u}_{\et},\; cN\,\widetilde{u}_{\dR})$ is compatible over $\BdR$, hence defines an endomorphism of $(T_p, \Xi)^{\otimes l}$, which lifts by full faithfulness to an $\Ainf$-linear endomorphism of $\frakM^{\otimes l}$.
+
+Applying \cite[\S8.5, Proposition~8.4, (8.7.3), and the final display in the proof of Theorem~8.7]{CK19} directly to $\calX_{R'}/R'$ identifies $H^1_{\Ainf}(\calX_{\calO_{\Cp}})$ with $\frakM$ (via \cite[Proposition~6.8]{CK19}) and yields the exact specialization identity
+\begin{equation}
+\label{eq:theta-spec}
+\frakM \otimes_{\Ainf,\,\theta} \calO_{\Cp} \;=\; H^1_{\Ainf}(\calX_{\calO_{\Cp}}) \otimes_{\Ainf,\,\theta} \calO_{\Cp} \;=\; L_{\calX_{R'}} \otimes_{R'} \calO_{\Cp} \;=\; L_{\calX} \otimes_R \calO_{\Cp}
+\end{equation}
+inside $H^1_{\dR}(C_b/K) \otimes_K \Cp$, where $\theta \colon \Ainf \to \calO_{\Cp}$ is the \emph{literal} Fontaine map (not $\theta \circ \varphi^{-1}$, where $\varphi$ is the Frobenius on $\Ainf$), so there is zero $(\zeta_p - 1)$ discrepancy at any prime $p \ge 2$---avoiding the divergent global sum $\sum_p \frac{\log p}{p-1} = +\infty$. Since $\theta \colon \Ainf \to \calO_{\Cp}$ is the restriction of $\BdRp \to \Cp$, passing to $\otimes_{\Ainf,\theta} \calO_{\Cp}$ on $\frakM^{\otimes l}$ specializes the BKF endomorphism precisely to $cN\,\widetilde{u}_{\dR}$. Thus $cN\,\widetilde{u}_{\dR}$ preserves $L_{\calX}^{\otimes l} \otimes_R \calO_{\Cp}$. Finally, since $cN\,\widetilde{u}_{\dR}$ has entries in $K$ and $K \cap \calO_{\Cp} = R$, we conclude that $cN\,\widetilde{u}_{\dR} \in \End_R(L_{\calX}^{\otimes l})$.
+\end{proof}
+
+\subsection{Uniform finite-place denominator bounds via proper level-\texorpdfstring{$3$/$4$}{3/4} covers}
+\label{subsec:level-covers}
+
+We next compare the local stable lattices $L_{\calX}$ to our fixed algebraic frame uniformly across all finite places $v$ and all algebraic points $b \in U(\overline{\Q})$.
+
+\begin{proposition}[Uniform finite-place estimate]
+\label{prop:finite-bound}
+In the reduced closed-affine setting of \S\S\ref{subsec:balancing}--\ref{subsec:bertini}, with projective coordinates $[1 : b_1 : \dots : b_s]$ in $\PP^s$, put $H_v(b) := \max\{1, |b_1|_v, \dots, |b_s|_v\}$ at each place $v$. There exist fixed integers $c_1, c_2 \ge 1$, depending only on the fixed family, frames, and tensor construction, such that at every finite place $v \nmid \infty$ of any number field containing $(b, \tau_{\dR})$,
+\begin{equation}
+\label{eq:finite-bound}
+\max\bigl\{1,\, \|\tau_{\dR}\|_v\bigr\} \;\le\; |c_1 N|_v^{-1}\, H_v(b)^{c_2},
+\end{equation}
+where $\|\tau_{\dR}\|_v$ denotes the maximum $v$-adic absolute value of the de Rham coordinates of $\tau_{\dR}$ in the fixed frame.
+\end{proposition}
+
+\begin{proof}
+For each $m \in \{3, 4\}$, form the proper normalized abelian level-$m$ cover of the Deligne--Mumford moduli stack $\overline{\calM}_{a_C}$ of stable curves of genus $a_C \ge 2$ over $\Z[1/m]$: precisely, normalize $\overline{\calM}_{a_C}$ over $\Z[1/m]$ in the finite \'etale abelian level-$m$ cover $\calM_{a_C}[m] \to \calM_{a_C}$ (the Teichm\"uller level cover attached to the characteristic quotient $G = (\Z/m\Z)^{2a_C}$ of the surface group in the notation of \cite{PdJ95}). By Pikaart--de Jong \cite[\S\S2.3.3--2.3.5, proof of Proposition~2.3.6, and Remark~2.3.7]{PdJ95}, this normalization is a proper representable scheme carrying a universal stable curve (indeed, any finite surjective scheme cover of $\overline{\calM}_{a_C}$ over $\Z[1/3]$ and $\Z[1/2]$ pulled back to $U$ serves identically below). Only normalization at the boundary is used; no cohomology framing is imposed on nodal fibers, and smoothness of the compactification is never required.
+
+Enlarging the fixed number field $E_0$ once to a finite extension $E_0'$ if necessary, pass to a geometrically connected component $U_m$ of the finite \'etale level-$m$ cover of $U$ induced by $C \to U$. Write $[X_0 : X_1 : \dots : X_s]$ for homogeneous coordinates on $\PP^s$ so that $U \hookrightarrow \mathbb{A}^s_{E_0'} = \{X_0 \neq 0\} \subset \PP^s_{E_0'}$. Compactify $U$ by taking its projective closure in $\PP^s_{\calO_{E_0'}[1/m]}$, normalize that projective closure in the function field of $U_m$, and let $Y_m$ be the closure of the graph of the classifying morphism from $U_m$ to the proper level-$m$ scheme inside the product with this normalization. Because $\calO_{E_0'}[1/m]$ is excellent, the normalization is finite, and over the characteristic-zero open $U$ it recovers the normal scheme $U_m$; hence $Y_m$ is an integral proper $\calO_{E_0'}[1/m]$-scheme retaining the identification with the original curve family over the preimage of $U$.
+
+Pulling back the universal stable curve to $Y_m$ yields a stable curve $\pi \colon \calX_m \to Y_m$, and we define $\scrL_m := \mathbb{R}^1\pi_*\bigl[\calO_{\calX_m} \xrightarrow{d} \omega_{\calX_m/Y_m}\bigr]$. As in the proof of Lemma~\ref{lem:integral-lattice}, the coherent higher direct images $R^i\pi_*\calO_{\calX_m}$ and $R^i\pi_*\omega_{\calX_m/Y_m}$ ($i = 0, 1$) are locally free on $Y_m$ and commute with arbitrary base change; the maps between them induced by $d$ vanish on the dense smooth characteristic-zero locus of the integral scheme $Y_m$, hence identically on $Y_m$. Therefore $\scrL_m$ is a locally free $\calO_{Y_m}$-module whose formation commutes with arbitrary base change. For any point $b \in U(\overline{\Q})$ and any local lift of $b$ over a finite extension $K$ containing the completion of $E_0'$ at a place above $v|_{E_0}$ (which extends to $R = \calO_K$ by properness of $Y_m$ over $\calO_{E_0'}[1/m]$), the pullback of $\scrL_m$ recovers the stable lattice $L_{\calX}$ of \eqref{eq:L-X}.
+
+Over the preimage of $U$ in characteristic zero, the bundle morphism relating $\End(\scrL_m^{\otimes l})$ to our original algebraic tensor coordinates via the fixed retraction $q^{\otimes l}(\,\cdot\,)j^{\otimes l}$ and the fixed polarization conversions of \S\ref{subsec:balancing} is regular. On a finite affine open cover of $Y_m$ trivializing the relevant vector bundles, the matrix entries of this comparison map lie in the localization inverting the local equation of $X_0$ and the nonzero integers. Because $Y_m$ is integral and quasi-compact, multiplying by a fixed nonzero integer and a fixed power of the pullback of $X_0$ extends the comparison globally to a regular bundle morphism on $Y_m$ (twisted by the corresponding power of $\calO_{\PP^s}(1)$). Taking the least common multiple of the integer clearing factors and the maximum of the $X_0$-pole exponents across all affine trivializing charts, all pure weight-$0$ summands of $\calT$, and both branches $m \in \{3, 4\}$ (absorbing $c_0, c$ of \S\S\ref{subsec:balancing}--\ref{subsec:bertini} into $c_1$) yields common integers $c_1, c_2 \ge 1$.
+
+Now let $v \nmid \infty$ be any finite place of a number field $E$ containing $(b, \tau_{\dR})$. Choose $m = 3$ if $v \nmid 3$, and $m = 4$ if $v \mid 3$ (so $m$ is invertible at $v$ in every case). Enlarging $E_v$ to a finite extension $K$ containing the completion of $E_0'$ at a place above $v|_{E_0}$ does not change $\|\tau_{\dR}\|_v$ or $H_v(b)$ and produces a $K$-point of $U_m$ lifting $b$, which extends uniquely to an $\calO_K$-point of $Y_m$ by properness. At this integral point, the integral norm of $X_0$ in the pullback of $\calO_{\PP^s}(1)$ equals $H_v(b)^{-1} = \max\{1, |b_1|_v, \dots, |b_s|_v\}^{-1}$. By Lemma~\ref{lem:integral-lattice}, $cN\,\widetilde{u}_{\dR} \in \End_R(L_{\calX}^{\otimes l})$; applying the extended integral comparison map on $Y_m$ and dividing by $c_1 N$ and $X_0^{c_2}$ multiplies norms by at most $|c_1 N|_v^{-1} H_v(b)^{c_2}$, yielding \eqref{eq:finite-bound}.
+\end{proof}
+
+Summing the local weighted logarithms of \eqref{eq:finite-bound} over all finite places $v \nmid \infty$ of a number field $E$ containing $(b, \tau_{\dR})$ gives
+\begin{equation}
+\label{eq:finite-sum}
+\frac{1}{[E : \Q]} \sum_{v \nmid \infty} [E_v : \Q_v] \log \max\bigl\{1,\, \|\tau_{\dR}\|_v\bigr\} \;\le\; \log(c_1 N) + c_2\, h(b),
+\end{equation}
+completely independent of $[E : \Q]$.
+
+\section{Archimedean Boundary Growth and Completion of the Proofs}
+\label{sec:archimedean}
+
+At the archimedean places, conjugates of $b$ can simultaneously approach boundary strata of $\overline{U}$ in several coordinates. We establish a uniform polynomial boundary bound directly on $\calT$ using regular-singular Gauss--Manin transport and Siegel-space Schwarz contraction.
+
+\begin{proposition}[Uniform archimedean estimate]
+\label{prop:arch-bound}
+In the reduced closed-affine setting of \S\S\ref{subsec:balancing}--\ref{subsec:bertini}, there exists a constant $C_\infty \ge 1$, depending only on the fixed family, embeddings, frames, and tensor construction, such that at every archimedean place $v \mid \infty$ of any number field containing $(b, \tau_{\dR})$,
+\begin{equation}
+\label{eq:arch-bound}
+\max\bigl\{1,\, \|\tau_{\dR}\|_v\bigr\} \;\le\; C_\infty (1 + B)\, H_v(b)^{C_\infty}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix a complex embedding of $E_0$, and put $n := \dim U$ (recall $U$ is smooth by \S\ref{subsec:balancing}; if $n = 0$, the boundary is empty and only finitely many interior points appear). Take a smooth projective resolution $\widetilde{U}$ of the projective closure $\overline{U} \subset \PP^s_{\C}$ of our closed affine variety $U$ over $\C$, which is an isomorphism over $U$ and whose boundary $\widetilde{U} \setminus U$ is a simple normal crossings (SNC) divisor whose support equals the pullback of the hyperplane $X_0 = 0$. Cover the compact manifold $\widetilde{U}(\C)$ by finitely many unit coordinate polydisks $\{|t_i| < 1\}_{i=1}^n$ centered at points of $\widetilde{U} \setminus U$ (on which the boundary is given by $t_1 \cdots t_a = 0$ with $1 \le a \le n$, setting $r := n - a$, and shrunk to smaller polydisks $\Delta^n := \{|t_i| \le \tfrac{1}{2}\}^n$ with punctured locus $\Delta^{*a} \times \Delta^r$, where $\Delta^* := \Delta \setminus \{0\}$, so that all logarithmic connection coefficients remain uniformly bounded) together with finitely many compact interior charts inside $U(\C)$.
+
+First, we bound the transition between our fixed algebraic de Rham frame and a flat Betti frame on angular sectors of each $\Delta^{*a} \times \Delta^{r}$. By Deligne's theory of regular singular connections \cite[II, \S\S4--5 and Theorem~7.9]{Del70}, the Gauss--Manin connection on $\calH = H^1_{\dR}(\calA/U)$ and on its tensor construction $\calT$ has regular singularities along the SNC boundary. In a Deligne logarithmic extension frame on $\Delta^n$, the connection matrix has uniformly bounded holomorphic coefficients against $dt_i/t_i$ ($1 \le i \le a$) and the regular differentials $dt_j$ ($j > a$). Integrating the linear differential equation along radial segments and bounded angular paths (with $\arg(t_i)$ in a fixed bounded interval) shows via Gronwall's inequality (since $\int_{|t_i|}^{1/2} |dt_i/t_i| = \log(1/(2|t_i|))$, whose exponential is polynomial in $|t_i|^{-1}$) that the transition matrix between the logarithmic extension frame and a flat frame---together with its inverse---grows at most polynomially in $\prod_{i=1}^a |t_i|^{-1}$. Because our fixed algebraic frame differs from the logarithmic extension frame by meromorphic matrices with fixed pole orders along $t_1 \cdots t_a = 0$, the change-of-basis matrix between our algebraic frame and the flat frame on sectors (and its inverse) grows at most polynomially in $\prod_{i=1}^a |t_i|^{-1}$.
+
+Second, we bound the tensor Hodge metric and its inverse in the flat frame. Any fixed polarization type on $\calA \to U$ is equivalent over $\R$ to the standard symplectic form, so the weight-$1$ period domain is the Siegel upper half-space $\mathbb{H}_g = \mathrm{Sp}_{2g}(\R)/\mathrm{U}(g)$. On the unshrunk unit punctured polydisk $\{0 < |t_i| < 1\}^a \times \{|t_j| < 1\}^r$, lift the weight-$1$ period map to a holomorphic map $\Pi \colon \mathbb{H}^a \times \{|t_j| < 1\}^r \to \mathbb{H}_g$ on the universal cover (with $t_i = e^{2\pi i \zeta_i}$, $\operatorname{Im}\zeta_i > 0$). Equipping each upper half-plane factor with the Poincar\'e metric and $\mathbb{H}_g$ with its invariant Siegel metric, we claim that the differential of $\Pi$ has uniformly bounded operator norm on each factor: translating any source point and its image to the origins of the unit disk and the Harish-Chandra bounded symmetric realization of $\mathbb{H}_g$ by holomorphic isometries, the classical Schwarz lemma applied to each bounded coordinate function bounds the invariant differential norm by a universal constant depending only on $g$. Evaluating on the compactly contained shrunk polydisk $\Delta^{*a} \times \Delta^r$ at a lift $\tilde{t}$ in a bounded-$\operatorname{Re}\zeta_i$ fundamental strip and integrating successively along paths in the $a$ upper half-plane factors (where $\operatorname{Im}\zeta_i = \frac{1}{2\pi}\log(1/|t_i|)$) and the compact factor $\Delta^r$ bounds the Siegel distance from a fixed base lift $\tilde{t}_0$ by
+\begin{equation}
+\label{eq:siegel-dist}
+d_{\mathbb{H}_g}\bigl(\Pi(\tilde{t}), \Pi(\tilde{t}_0)\bigr) \;\le\; C_1 \left(1 + \sum_{i=1}^a \log\bigl(1 + \bigl|\log |t_i|\bigr|\bigr)\right)
+\end{equation}
+for a constant $C_1 > 0$ depending only on the chart. Under $\mathrm{Sp}_{2g}(\R)$, transporting the Euclidean Hodge metric from $\Pi(\tilde{t}_0)$ to $\Pi(\tilde{t})$ via a Cartan decomposition $k_1 \alpha k_2$ alters the Hodge norm of any flat vector in $H^1$ (and its dual) by a factor at most exponential in $d_{\mathbb{H}_g}(\Pi(\tilde{t}), \Pi(\tilde{t}_0))$, since the diagonal logarithms of the Cartan factor $\alpha$ are bounded by a constant multiple of the invariant distance (while constant spaces and Tate twists carry constant Hodge norms). By \eqref{eq:siegel-dist}, the Hodge norm on $\calT$ and its inverse vary in the flat frame by factors at most polynomial in $\prod_{i=1}^a (1 + |\log |t_i||)$, and hence polynomial in $\prod_{i=1}^a |t_i|^{-1}$.
+
+Combining the algebraic-to-flat frame transition and the flat-to-Hodge norm bound shows that on each boundary sector, the maximum norm of the algebraic de Rham coordinates of any tensor $\tau$ is bounded by $C_2 \|\tau\|_{\Hod} \prod_{i=1}^a |t_i|^{-C_2}$. Since the support of the SNC boundary equals the pullback of $X_0 = 0$, on each smaller polydisk the normalized projective norm $|X_0|_v / \max_j |X_j|_v = H_v(b)^{-1}$ is comparable to $\prod_{i=1}^a |t_i|^{m_i}$ for strictly positive integers $m_i \ge 1$, so $\prod_{i=1}^a |t_i|^{-1} \ll H_v(b)$. Compact interior charts contribute bounded factors. Taking the maximum over the finitely many charts and the finitely many complex embeddings of $E_0$, choosing $C_\infty \ge 1$, and recalling from \S\ref{subsec:abs-hodge} that $\|\tau^\sigma\|_{\Hod} = \|\tau\|_{\Hod} \le B$ at every archimedean place $v \mid \infty$, we obtain \eqref{eq:arch-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+On any reduced closed-affine stratum $U'$ arising in the Noetherian induction of \S\S\ref{subsec:balancing}--\ref{subsec:bertini} (with coordinate height $h(b') = O(1 + h(b))$), let $b \in U'(\overline{\Q})$ and let $\tau \in \calT_{B,b}$ be a rational Hodge tensor of type $(0,0)$ with Betti denominators dividing $N \ge 1$ and $\|\tau\|_{\Hod} \le B$. Choose a number field $E \supseteq E_0(b)$ containing the algebraic coordinates of $\tau_{\dR}$ (established in \S\ref{subsec:abs-hodge}, along with the Galois descent statement). Combining the finite-place weighted sum \eqref{eq:finite-sum} from Proposition~\ref{prop:finite-bound} with the archimedean estimate \eqref{eq:arch-bound} from Proposition~\ref{prop:arch-bound} (whose weighted sum over $v \mid \infty$ is at most $\log C_\infty + \log(1 + B) + C_\infty h(b')$ since $\sum_{v \mid \infty} [E_v : \R] = [E : \Q]$ and $C_\infty \ge 1$) yields
+\[
+h(1, \tau_{\dR}) \;\le\; \log(c_1 N) + c_2\, h(b') + \log C_\infty + \log(1 + B) + C_\infty h(b') \;\le\; C_{U'}\bigl(1 + h(b') + \log N + \log(1 + B)\bigr),
+\]
+where $C_{U'} := \max\{\log(c_1 C_\infty) + 1,\; c_2 + C_\infty,\; 1\}$ is completely independent of $[E_0(b) : \Q]$. Substituting $h(b') = O(1 + h(b))$ and taking the maximum constant over the finitely many strata of the Noetherian induction yields \eqref{eq:main-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:projectors}]
+For any polarizable pure tensor construction $\calT$ (of any fixed pure weight) on $\calA \to U$, the endomorphism bundle $\End(\calT) = \calT \otimes \calT^\vee$ is automatically a fixed pure weight-$0$ tensor construction. For any $b \in U(\overline{\Q})$ with a chosen complex embedding and any rational sub-Hodge structure $W \subseteq \calT_{B,b}$, the subspace $W_\C := W \otimes \C$ is preserved by $C_{\Weil}$ and complex conjugation, so the polarization-orthogonal complement $W^{\perp_Q}$ coincides with the Hodge-metric orthogonal complement $W^{\perp_H}$. Consequently, the orthogonal projector $e_W \in \End(\calT_{B,b})$ is a rational Hodge tensor of Hodge type $(0,0)$. With respect to the induced Hilbert--Schmidt Hodge norm $\|A\|_{\Hod}^2 = \operatorname{Tr}(A^* A)$ on $\End(\calT_{B,b})$ (where $A^*$ is the $H$-adjoint), the self-adjoint idempotent $e_W$ satisfies $e_W^* = e_W = e_W^2$, so
+\[
+\|e_W\|_{\Hod} \;=\; \sqrt{\operatorname{Tr}(e_W^* e_W)} \;=\; \sqrt{\operatorname{Tr}(e_W)} \;=\; \sqrt{\operatorname{rank} W} \;\le\; \sqrt{\operatorname{rank} \calT},
+\]
+which is uniformly bounded by $B_0 := \sqrt{\operatorname{rank}\calT}$ depending only on $\calT$ and independent of $W$. Applying Theorem~\ref{thm:main} to $\tau = e_W$ with $B = B_0$ yields \eqref{eq:proj-bound}.
+\end{proof}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} establish a completely degree-free Betti-to-de Rham coordinate height transfer bound for arbitrary fixed-degree absolute Hodge tensors on polarized abelian schemes, with no exclusions at small primes, wild ramification, or bad reduction. In particular, Corollary~\ref{cor:projectors} provides a uniform degree-free height-bound input for arithmetic and transcendence applications requiring explicit algebraic de Rham equations for varying Mumford--Tate groups and Hodge loci across families of abelian varieties.
+
+Two natural directions remain open beyond the scope of the present argument.
+
+\begin{question}[Explicit constants in Theorem~\ref{thm:main}]
+The constant $C$ in \eqref{eq:main-bound} arises from Noetherian induction, clearing denominators on the proper level-$3$ and level-$4$ graph closures $Y_3, Y_4$, and covering a Hironaka SNC resolution of $\overline{U}$ by finitely many boundary polydisks, so it is effective in principle but not explicit in terms of the dimension $g = \dim(\calA/U)$, the polarization degree, and the tensor degree $l$. Can one make $C$ completely explicit (for example, polynomial or single-exponential in $g$ and $l$ on universal Siegel moduli schemes $\calA_{g,D}(4)$ of polarization type $D$ and level $4$), matching the explicitness of Gaudron--R\'emond's polarization and isogeny bounds \cite{GR14}?
+\end{question}
+
+\begin{question}[Extension beyond abelian schemes to general families of motives]
+Our proof of Theorem~\ref{thm:main} relies on abelian varieties in two essential places: Deligne's theorem \cite{Del82} and Andr\'e's motivated-cycle theorem \cite{And96} for Hodge classes, and the Bertini complete-intersection curve retraction $H^1(\calA) \hookrightarrow H^1(C)$ that reduces arbitrary-dimension abelian fibers to stable curves where \v{C}esnavi\v{c}ius--Koshikawa's freeness hypotheses hold uniformly at every prime. To what extent does an analogous degree-free height bound hold for absolute Hodge tensors on smooth projective families of K3 surfaces, hyperk\"ahler varieties, or general Shimura varieties of non-abelian type?
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{BBDU26}
+
+\bibitem[And89]{And89}
+Y.~Andr\'e,
+\emph{$G$-Functions and Geometry},
+Aspects of Math., Vol.~E13, Friedr.\ Vieweg \& Sohn, Braunschweig, 1989.
+
+\bibitem[And96]{And96}
+Y.~Andr\'e,
+\emph{Pour une th\'eorie inconditionnelle des motifs},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{83} (1996), 5--49.
+
+\bibitem[And04]{And04}
+Y.~Andr\'e,
+\emph{Une introduction aux motifs (motifs purs, motifs mixtes, p\'eriodes)},
+Panoramas et Synth\`eses \textbf{17}, Soci\'et\'e Math\'ematique de France, Paris, 2004.
+
+\bibitem[BBDU26]{BBDU26}
+G.~Baldi, G.~Binyamini, C.~Daw, and D.~Urbanik,
+\emph{On the likelihood of likely intersections},
+preprint (December 2026), \href{https://arxiv.org/abs/2612.07478v1}{\texttt{arXiv:2612.07478v1}}.
+
+\bibitem[BMS18]{BMS18}
+B.~Bhatt, M.~Morrow, and P.~Scholze,
+\emph{Integral $p$-adic Hodge theory},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{128} (2018), 219--397.
+
+\bibitem[Bla94]{Bla94}
+D.~Blasius,
+\emph{A $p$-adic property of Hodge classes on abelian varieties},
+in \emph{Motives} (Seattle, WA, 1991), Proc.\ Sympos.\ Pure Math.\ \textbf{55}, Part~2, Amer.\ Math.\ Soc., Providence, RI, 1994, pp.~293--308.
+
+\bibitem[CK19]{CK19}
+K.~\v{C}esnavi\v{c}ius and T.~Koshikawa,
+\emph{The $A_{\mathrm{inf}}$-cohomology in the semistable case},
+Compos.\ Math.\ \textbf{155} (2019), no.~11, 2039--2128 (numbering follows \href{https://arxiv.org/abs/1710.06145}{\texttt{arXiv:1710.06145}}).
+
+\bibitem[Del70]{Del70}
+P.~Deligne,
+\emph{\'Equations diff\'erentielles \`a points singuliers r\'eguliers},
+Lecture Notes in Math.\ \textbf{163}, Springer-Verlag, Berlin--New York, 1970.
+
+\bibitem[Del82]{Del82}
+P.~Deligne (notes by J.~S.~Milne),
+\emph{Hodge cycles on abelian varieties},
+in \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Math.\ \textbf{900}, Springer-Verlag, Berlin--New York, 1982, pp.~9--100.
+
+\bibitem[FL82]{FL82}
+J.-M.~Fontaine and G.~Laffaille,
+\emph{Construction de repr\'esentations $p$-adiques},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{15} (1982), no.~4, 547--608.
+
+\bibitem[GR14]{GR14}
+\'E.~Gaudron and G.~R\'emond,
+\emph{Polarisations et isog\'enies},
+Duke Math.\ J.\ \textbf{163} (2014), no.~11, 2057--2108.
+
+\bibitem[Gil23]{Gil23}
+S.~Gilles,
+\emph{Morphismes de p\'eriodes et cohomologie syntomique},
+Algebra Number Theory \textbf{17} (2023), no.~3, 603--666 (preprint \href{https://arxiv.org/abs/2101.04987}{\texttt{arXiv:2101.04987}}).
+
+\bibitem[Gro66]{Gro66}
+A.~Grothendieck,
+\emph{On the de Rham cohomology of algebraic varieties},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{29} (1966), 95--103.
+
+\bibitem[KMP16]{KMP16}
+W.~Kim and K.~Madapusi~Pera,
+\emph{$2$-adic integral canonical models},
+Forum Math.\ Sigma \textbf{4} (2016), e28 (erratum: Forum Math.\ Sigma \textbf{8} (2020), e14).
+
+\bibitem[Kis10]{Kis10}
+M.~Kisin,
+\emph{Integral models for Shimura varieties of abelian type},
+J.\ Amer.\ Math.\ Soc.\ \textbf{23} (2010), no.~4, 967--1012.
+
+\bibitem[MW93]{MW93}
+D.~W.~Masser and G.~W\"ustholz,
+\emph{Isogeny estimates for abelian varieties, and finiteness theorems},
+Ann.\ of Math.\ (2) \textbf{137} (1993), no.~3, 459--472.
+
+\bibitem[Niz20]{Niz20}
+W.~Nizio\l{},
+\emph{On uniqueness of $p$-adic period morphisms, II},
+Compos.\ Math.\ \textbf{156} (2020), no.~9, 1915--1964.
+
+\bibitem[PdJ95]{PdJ95}
+M.~Pikaart and A.~J.~de~Jong,
+\emph{Moduli of curves with non-abelian level structure},
+in \emph{The Moduli Space of Curves} (Texel Island, 1994), Progr.\ Math.\ \textbf{129}, Birkh\"auser, Boston, 1995, pp.~483--509 (preprint \href{https://arxiv.org/abs/alg-geom/9501003}{\texttt{arXiv:alg-geom/9501003}}).
+
+\bibitem[Sch13]{Sch13}
+P.~Scholze,
+\emph{$p$-adic Hodge theory for rigid-analytic varieties},
+Forum Math.\ Pi \textbf{1} (2013), e1, 77~pp.\ (preprint \href{https://arxiv.org/abs/1205.3463v2}{\texttt{arXiv:1205.3463v2}}).
+
+\end{thebibliography}
+
+\end{document}
