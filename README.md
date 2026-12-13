@@ -1,7 +1,8 @@
 # Absolute Hodge Tensors on Abelian Varieties Satisfy Degree-Free Height Bounds
 
 **Author:** Dave Goel (ORCID: 0009-0008-7568-1943)  
-**Version:** v1.02 (December 13, 2026)
+**Version:** v1.02 (December 13, 2026)  
+**The paper:** https://doi.org/10.5281/zenodo.25151866
 
 ## Summary
 
