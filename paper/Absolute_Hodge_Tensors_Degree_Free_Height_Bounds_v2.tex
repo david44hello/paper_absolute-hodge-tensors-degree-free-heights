@@ -61,13 +61,21 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.15\baselineskip}
 
 \begin{abstract}
-We prove a completely degree-free Betti-to-de Rham height bound for arbitrary fixed-degree rational Hodge tensors on smooth polarized abelian schemes over number fields. In any fixed algebraic de Rham frame, every rational Hodge tensor of type $(0,0)$ over an algebraic point has algebraic de Rham coordinates whose logarithmic Weil height is bounded linearly by the base-point height, the logarithm of its Betti denominator, and the logarithm of one plus its polarized Hodge norm---with zero dependence on the field degree and no ramification, bad-reduction, or small-prime exclusions. Consequently, orthogonal projectors onto varying rational sub-Hodge structures in any fixed polarizable pure tensor construction satisfy a degree-free bound whose constant is independent of both the field degree and the varying subspace (entering only through its Betti denominator). The proof passes to a fixed Bertini curve family and combines Andr\'e's motivated-cycle theorem, Scholze's comparison, and \v{C}esnavi\v{c}ius--Koshikawa integral log-de Rham comparison over level-$3$/$4$ covers with Siegel-space Schwarz contraction.
+We prove a completely degree-free Betti-to-de Rham height bound for arbitrary fixed-degree rational Hodge tensors on smooth polarized abelian schemes over number fields. In any fixed algebraic de Rham frame, every rational Hodge tensor of type $(0,0)$ over an algebraic point has algebraic de Rham coordinates whose logarithmic Weil height is bounded linearly by the base-point height, the logarithm of its Betti denominator, and the logarithm of one plus its polarized Hodge norm---with zero dependence on the field degree and no ramification, bad-reduction, or small-prime exclusions. Consequently, orthogonal projectors onto varying rational sub-Hodge structures in any fixed polarizable pure tensor construction satisfy a degree-free bound whose constant is independent of both the field degree and the varying subspace (entering only through its Betti denominator). The proof passes to a fixed Bertini curve family and combines Andr\'e's motivated-cycle theorem, Scholze's comparison, and \v{C}esnavi\v{c}ius--Koshikawa integral log-de Rham comparison over level-$3$/$4$ covers with Siegel-space Schwarz contraction. Elementary steps of the proofs are verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\begin{list}{\textbullet}{\setlength{\leftmargin}{1.05em}\setlength{\labelwidth}{0.6em}\setlength{\labelsep}{0.45em}\setlength{\topsep}{0.5pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{0.2pt}\setlength{\parsep}{0pt}}
+\item 2026-12-13, 11:17:28 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights}).
+\item 2026-12-13, 11:18:01 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25151866}{doi:10.5281/zenodo.25151866} (latest version at \href{https://doi.org/10.5281/zenodo.25151865}{doi:10.5281/zenodo.25151865}).
+\item 2026-12-13, 11:22:53 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01666v1}{hexagon:2612.01666v1} (published live at 12:15:55 UTC the same day).
+\item 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added verified Lean~4 formalization, released together with this version (\url{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights/tree/v2/lean}).
+\end{list}}
+\footnotetext[2]{\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}Elementary steps of the proofs are formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} and \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights/tree/v2/lean}). Details: there are $26$ compared Lean statements. Sixteen are standalone algebraic, linear-algebraic and numerical steps: the weight-$0$ balancing, Bertini retraction, tensor-power recovery and denominator tracking of Section~\ref{sec:curve-reduction}; the structural steps behind Lemmas~\ref{lem:rat-comp} and~\ref{lem:integral-lattice}; the level-$3$/$4$ prime coverage of Proposition~\ref{prop:finite-bound}; the radial Gronwall, Poincar\'e-distance and logarithm-to-polynomial bounds of Proposition~\ref{prop:arch-bound}; and, for Corollary~\ref{cor:projectors}, the coincidence of the $Q$- and $H$-orthogonal complements and the Hilbert--Schmidt identity $\|e_W\| = \sqrt{\operatorname{rank} W}$. Nine more deduce two steps of Section~\ref{subsec:abs-hodge}, Lemmas~\ref{lem:rat-comp} and~\ref{lem:integral-lattice}, Proposition~\ref{prop:finite-bound}, the finite-place sum~\eqref{eq:finite-sum}, Proposition~\ref{prop:arch-bound}, Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} from explicit hypotheses that package the cited geometric and $p$-adic inputs; in Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} the constant is chosen before the number field (and before the subspace $W$), so it cannot depend on the field degree. A last statement shows that each hypothesis package, taken separately, is satisfiable. Not formalized is the realization of these inputs for actual abelian schemes: algebraicity of de Rham realizations, motivated presentations, stable curve models and integral comparison, level-$3$/$4$ covers, the period map with Siegel-space Schwarz contraction, the Noetherian stratification, and the identification of the local norms with coordinates of a single tensor.}
 
 \section{Introduction}
 \label{sec:intro}
@@ -561,7 +569,7 @@ Our proof of Theorem~\ref{thm:main} relies on abelian varieties in two essential
 \end{question}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 \begin{thebibliography}{BBDU26}
 
