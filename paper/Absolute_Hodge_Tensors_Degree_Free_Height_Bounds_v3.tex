@@ -3,11 +3,23 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{amsmath,amssymb,amsthm,mathrsfs,booktabs,array}
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,booktabs,array,enumitem}
 \usepackage[margin=1in]{geometry}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 \usepackage{tikz}
 \usetikzlibrary{patterns,positioning,calc}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\definecolor{GreenProved}{HTML}{15803D}
+\definecolor{GreenProvedFill}{HTML}{4ADE80}
+\definecolor{GreenPrior}{HTML}{059669}
+\definecolor{GreenPriorFill}{HTML}{D1FAE5}
+\definecolor{GrayUncov}{HTML}{64748B}
+\definecolor{GrayUncovFill}{HTML}{E2E8F0}
+\definecolor{InkCol}{HTML}{111827}
+\definecolor{InkMuted}{HTML}{4B5563}
+\definecolor{GridCol}{HTML}{E5E7EB}
 
 \hypersetup{
   pdftitle={Absolute Hodge Tensors on Abelian Varieties Satisfy Degree-Free Height Bounds},
@@ -58,169 +70,207 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 13, 2026.\footnotemark[1]\quad This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25151866}{December 13, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JWAKY.FSTAD}{mathpreprints.org/JWAKY.FSTAD}
 \end{center}
 \vspace{0.15\baselineskip}
 
 \begin{abstract}
-We prove a completely degree-free Betti-to-de Rham height bound for arbitrary fixed-degree rational Hodge tensors on smooth polarized abelian schemes over number fields. In any fixed algebraic de Rham frame, every rational Hodge tensor of type $(0,0)$ over an algebraic point has algebraic de Rham coordinates whose logarithmic Weil height is bounded linearly by the base-point height, the logarithm of its Betti denominator, and the logarithm of one plus its polarized Hodge norm---with zero dependence on the field degree and no ramification, bad-reduction, or small-prime exclusions. Consequently, orthogonal projectors onto varying rational sub-Hodge structures in any fixed polarizable pure tensor construction satisfy a degree-free bound whose constant is independent of both the field degree and the varying subspace (entering only through its Betti denominator). The proof passes to a fixed Bertini curve family and combines Andr\'e's motivated-cycle theorem, Scholze's comparison, and \v{C}esnavi\v{c}ius--Koshikawa integral log-de Rham comparison over level-$3$/$4$ covers with Siegel-space Schwarz contraction. Elementary steps of the proofs are verified in Lean.\footnotemark[2]
+We prove a completely degree-free Betti-to-de Rham height bound for arbitrary fixed-degree rational Hodge tensors on smooth polarized abelian schemes over number fields. In any fixed algebraic de Rham frame, every rational Hodge tensor of type $(0,0)$ over an algebraic point has algebraic de Rham coordinates whose logarithmic Weil height is bounded linearly by the base-point height, the logarithm of its Betti denominator, and the logarithm of one plus its polarized Hodge norm---with zero dependence on the field degree and no ramification, bad-reduction, or small-prime exclusions. Consequently, orthogonal projectors onto varying rational sub-Hodge structures in any fixed polarizable pure tensor construction satisfy a degree-free bound whose constant is independent of both the field degree and the varying subspace (entering only through its Betti denominator). The proof passes to a fixed Bertini curve family and combines Andr\'e's motivated-cycle theorem, Scholze's comparison, and \v{C}esnavi\v{c}ius--Koshikawa integral log-de Rham comparison over level-$3$/$4$ covers with Siegel-space Schwarz contraction.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC):
-\begin{list}{\textbullet}{\setlength{\leftmargin}{1.05em}\setlength{\labelwidth}{0.6em}\setlength{\labelsep}{0.45em}\setlength{\topsep}{0.5pt}\setlength{\partopsep}{0pt}\setlength{\itemsep}{0.2pt}\setlength{\parsep}{0pt}}
-\item 2026-12-13, 11:17:28 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights}).
-\item 2026-12-13, 11:18:01 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25151866}{doi:10.5281/zenodo.25151866} (latest version at \href{https://doi.org/10.5281/zenodo.25151865}{doi:10.5281/zenodo.25151865}).
-\item 2026-12-13, 11:22:53 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01666v1}{hexagon:2612.01666v1} (published live at 12:15:55 UTC the same day).
-\item 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added verified Lean~4 formalization, released together with this version (\url{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights/tree/v2/lean}).
-\end{list}}
-\footnotetext[2]{\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}Elementary steps of the proofs are formalized in Lean~4 (zero custom axioms; checked with \texttt{lake comparator} and \texttt{nanoda}~0.4.32; Lean source: \url{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights/tree/v2/lean}). Details: there are $26$ compared Lean statements. Sixteen are standalone algebraic, linear-algebraic and numerical steps: the weight-$0$ balancing, Bertini retraction, tensor-power recovery and denominator tracking of Section~\ref{sec:curve-reduction}; the structural steps behind Lemmas~\ref{lem:rat-comp} and~\ref{lem:integral-lattice}; the level-$3$/$4$ prime coverage of Proposition~\ref{prop:finite-bound}; the radial Gronwall, Poincar\'e-distance and logarithm-to-polynomial bounds of Proposition~\ref{prop:arch-bound}; and, for Corollary~\ref{cor:projectors}, the coincidence of the $Q$- and $H$-orthogonal complements and the Hilbert--Schmidt identity $\|e_W\| = \sqrt{\operatorname{rank} W}$. Nine more deduce two steps of Section~\ref{subsec:abs-hodge}, Lemmas~\ref{lem:rat-comp} and~\ref{lem:integral-lattice}, Proposition~\ref{prop:finite-bound}, the finite-place sum~\eqref{eq:finite-sum}, Proposition~\ref{prop:arch-bound}, Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} from explicit hypotheses that package the cited geometric and $p$-adic inputs; in Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} the constant is chosen before the number field (and before the subspace $W$), so it cannot depend on the field degree. A last statement shows that each hypothesis package, taken separately, is satisfiable. Not formalized is the realization of these inputs for actual abelian schemes: algebraicity of de Rham realizations, motivated presentations, stable curve models and integral comparison, level-$3$/$4$ covers, the period map with Siegel-space Schwarz contraction, the Noetherian stratification, and the identification of the local norms with coordinates of a single tensor.}
+\footnotetext[1]{Public chronology (UTC):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-13, 11:18 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25151866}{doi:10.5281/zenodo.25151866} (latest \href{https://doi.org/10.5281/zenodo.25151865}{25151865}) $\cdot$ \href{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights/tree/v1.02}{GitHub v1.02} $\cdot$ \href{https://hexagonmath.org/2612.01666}{Hexagon 2612.01666} $\cdot$ \href{https://mathpreprints.org/JWAKY.FSTAD}{MathPreprints}
+\item \textbf{2026-12-17, 22:28 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25354079}{doi:10.5281/zenodo.25354079} $\cdot$ \href{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 13:15 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25567000}{doi:10.5281/zenodo.25567000} $\cdot$ \href{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-}Lean~4 source: \url{https://github.com/david44hello/paper_absolute-hodge-tensors-degree-free-heights/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). Of the $26$ compared statements, $16$ standalone algebraic, linear-algebraic, and numerical lemmas (weight-$0$ balancing, Bertini retraction, tensor-power recovery, and denominator tracking in Section~\ref{sec:curve-reduction}, the structural steps behind Lemmas~\ref{lem:rat-comp} and~\ref{lem:integral-lattice}, level-$3$/$4$ prime coverage in Proposition~\ref{prop:finite-bound}, radial Gronwall, Poincar\'e-distance, and logarithm-to-polynomial bounds in Proposition~\ref{prop:arch-bound}, and, for Corollary~\ref{cor:projectors}, coincidence of the $Q$- and $H$-orthogonal complements and the Hilbert--Schmidt identity $\|e_W\| = \sqrt{\operatorname{rank} W}$) are proved under their displayed hypotheses (taking the Bertini pairing proportionality, fixed integral denominator bounds for the Bertini maps, and Weil-operator and conjugation stability of $W$ as hypotheses rather than establishing those geometric premises), $9$ conditional deductions (two steps of Section~\ref{subsec:abs-hodge}, Lemmas~\ref{lem:rat-comp} and~\ref{lem:integral-lattice}, Proposition~\ref{prop:finite-bound}, the finite-place sum~\eqref{eq:finite-sum}, Proposition~\ref{prop:arch-bound}, Theorem~\ref{thm:main}, and Corollary~\ref{cor:projectors}) are proved from explicit hypotheses packaging the cited geometric and $p$-adic inputs passed as theorem inputs (not formalized in Lean, and not custom Lean axioms, with the constant in Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} quantified before the number field and before $W$), and $1$ statement shows that each hypothesis package, taken separately, is satisfiable. The formal height sums use supplied finite prime sets (identifying them with full Weil heights additionally requires sufficient prime support); the realization of these inputs for actual abelian schemes (algebraicity of de Rham realizations, motivated presentations, stable curve models and integral comparison, level-$3$/$4$ covers, the period map with Siegel-space Schwarz contraction, Noetherian stratification, and identifying the local norms with coordinates of a single tensor), and therefore Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} for actual abelian schemes, are not formalized as stated.}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 \label{sec:intro}
 
 Deligne's foundational theorem on Hodge cycles \cite{Del82} asserts that every rational Hodge class on an abelian variety defined over $\overline{\Q}$ is absolute Hodge: its Betti realization is accompanied by compatible algebraic de Rham and $\ell$-adic \'etale realizations, so its de Rham coordinates in any algebraic frame are algebraic numbers. Controlling the arithmetic complexity---specifically, the absolute logarithmic Weil height---of these algebraic de Rham coordinates across varying algebraic fibers $\calA_b$ ($b \in U(\overline{\Q})$) of a smooth polarized abelian scheme $\calA \to U$ over a number field $E_0$ is a central problem in arithmetic Hodge theory and transcendence, closely tied to Mumford--Tate groups, unlikely intersections, and Grothendieck's period conjecture \cite{Gro66,And04}.
 
-Quantitative bounds on algebraic cycles, endomorphisms, and Hodge tensors on abelian varieties naturally split into two complementary problems: bounding intrinsic Betti complexity (such as minimal isogeny degrees, endomorphism norms, or Hodge and Mumford--Tate discriminants) and transferring Betti bounds into explicit algebraic de Rham coordinates. Classical effective estimates---for minimal isogeny and polarization degrees by Masser--W\"ustholz \cite{MW93} and Gaudron--R\'emond \cite{GR14}, and for principally polarized Betti discriminants and canonical-projector denominators by Baldi--Binyamini--Daw--Urbanik \cite[Theorems~4.1 and~4.5]{BBDU26}---grow polynomially in the field degree $[E_0(b) : \Q]$. On the $p$-adic transfer side, classical integral comparisons such as Fontaine--Laffaille theory \cite{FL82} require good reduction, unramified local fields, and small weights ($p > \text{weight} + 1$, where the weight grows with the tensor degree $l$), excluding small primes $p = 2, 3$ and wildly ramified bad-reduction models. Integral $p$-adic Hodge-tensor constructions were previously established locally at good primes for Shimura varieties ($p > 2$ by Kisin \cite{Kis10} and $p = 2$ by Kim--Madapusi~Pera \cite{KMP16}), while Andr\'e's $G$-function method \cite{And89} yields global diophantine relations among periods of abelian pencils under archimedean proximity hypotheses. Modern integral $p$-adic Hodge theory \cite{BMS18,CK19} removed local small-prime and ramification restrictions, yet we are not aware of a uniform global Betti-to-de Rham coordinate height bound for each fixed tensor degree $l \ge 1$ over all algebraic fibers.
-
-In this paper, we prove a universal Betti-to-de Rham height transfer bound for arbitrary fixed-degree rational Hodge tensors on any smooth polarized abelian scheme $\calA \to U$ over a number field, with \emph{zero} dependence on the field degree $[E_0(b) : \Q]$ and \emph{zero} ramification, bad-reduction, or small-prime exclusions (Theorem~\ref{thm:main}; Figure~\ref{fig:before-after}, Table~\ref{tab:before-after}). As a direct corollary, orthogonal projectors onto varying rational sub-Hodge structures inside any fixed polarizable pure tensor construction satisfy a degree-free height bound $C'(1 + h(b) + \log N)$ whose constant $C'$ is independent of both $[E_0(b) : \Q]$ and the varying subspace $W$, which enters only through the Betti denominator $N$ of its projector (Corollary~\ref{cor:projectors}).
-
-\begin{figure}[t]
+\begin{figure}[!t]
 \centering
 \resizebox{\textwidth}{!}{\begin{tikzpicture}[
   x=1cm, y=1cm,
   >=latex,
-  exclfill/.style={fill=red!24!white},
-  exclpat/.style={pattern=north west lines, pattern color=red!72!black!65},
-  openfill/.style={fill=gray!18!white},
-  priorfill/.style={fill=green!16!white},
-  priorpat/.style={pattern=vertical lines, pattern color=green!50!black!65},
-  newfill/.style={fill=green!42!teal!32},
-  newhatch/.style={pattern=north east lines, pattern color=green!45!black!70},
-  rowbox/.style={draw=black!55, line width=0.55pt},
-  lbl/.style={font=\scriptsize, align=center},
-  rowlbl/.style={font=\scriptsize\bfseries, anchor=east, align=right}
+  axline/.style={draw=InkCol, line width=0.8pt},
+  gridline/.style={draw=GridCol, line width=0.45pt},
+  primeline/.style={draw=InkMuted!38, densely dotted, line width=0.5pt},
+  exclfill/.style={fill=GrayUncovFill, fill opacity=0.88},
+  exclhatch/.style={pattern=north west lines, pattern color=GrayUncov!50},
+  priorfill/.style={fill=GreenPriorFill, fill opacity=0.90},
+  newfill/.style={fill=GreenProvedFill, fill opacity=0.78},
+  newsoftfill/.style={fill=GreenProvedFill, fill opacity=0.66},
+  newhatch/.style={pattern=north east lines, pattern color=GreenProved!80!black!45},
+  halo/.style={fill=white, fill opacity=0.95, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, draw=none},
+  uncovsq/.style={draw=GrayUncov!85!black, fill=white, line width=0.95pt},
+  priorcirc/.style={draw=GreenPrior, fill=white, line width=0.95pt},
+  proveddot/.style={draw=GreenProved!70!black, fill=GreenProved, line width=0.5pt},
+  paneltitle/.style={font=\footnotesize\bfseries, text=InkCol, anchor=south west},
+  axlbl/.style={font=\scriptsize\bfseries, text=InkCol},
+  ticklbl/.style={font=\scriptsize, text=InkCol}
 ]
 
-\def\xL{2.55}
-\def\xM{5.15}
-\def\xS{7.65}
-\def\xG{7.98}
-\def\xP{10.70}
-\def\xR{16.80}
+% Shared coordinate mapping: p in [0, 20] -> X in [0, 14.0] (sx = 0.70 cm/unit)
+%                            w in [0, 16] -> Y in [0, 4.00] (sy = 0.25 cm/unit)
+% Diagonal p = w + 1 runs from (0.70, 0) to (11.90, 4.00): slope angle = atan2(4.00, 11.20) = 19.65 deg
+\def\sx{0.70}
+\def\sy{0.25}
+\def\Xmax{14.0}
+\def\Ymax{4.00}
 
-\def\yA{4.92}
-\def\yB{2.90}
-\def\yC{0.88}
-\def\hR{1.56}
+% ============================================================================
+% PANEL (a): Classical local integral comparison ([FL82])
+% ============================================================================
+\begin{scope}[shift={(0, 5.45)}]
+  \node[paneltitle] at (0.0, \Ymax + 0.12)
+    {(a) Classical local integral comparison (\cite{FL82}, good unramified primes only)};
 
-\node[font=\small\bfseries, anchor=south] at (8.60, 7.46)
-  {Chronological Progress on Betti-to-de Rham Height Bounds for Absolute Hodge Tensors};
-\node[font=\scriptsize, text=black!75, anchor=south] at (8.60, 7.06)
-  {Local prime/ramification coverage (left) and global coordinate height transfer for each fixed tensor construction (right)};
+  \begin{scope}
+    \clip (0, 0) rectangle (\Xmax, \Ymax);
+    \fill[priorfill] ({1*\sx}, 0) -- (\Xmax, 0) -- (\Xmax, \Ymax) -- ({17*\sx}, \Ymax) -- cycle;
+    \fill[exclfill] (0, 0) -- ({1*\sx}, 0) -- ({17*\sx}, \Ymax) -- (0, \Ymax) -- cycle;
+    \fill[exclhatch] (0, 0) -- ({1*\sx}, 0) -- ({17*\sx}, \Ymax) -- (0, \Ymax) -- cycle;
 
-\node[font=\scriptsize\bfseries, text=black!85, anchor=south] at ({0.5*(\xL+\xS)}, 6.58) {Local Primes \& Reduction};
-\node[font=\scriptsize\bfseries, text=black!85, anchor=south] at ({0.5*(\xG+\xR)}, 6.58) {Global Height Transfer ($[E_0(b):\mathbb{Q}]$ \& Fixed Tensor Degree $l$)};
+    \foreach \w in {4, 8, 12} {
+      \draw[gridline] (0, {\w*\sy}) -- (\Xmax, {\w*\sy});
+    }
+    \foreach \p in {2, 3, 5, 7, 11, 13, 17, 19} {
+      \draw[primeline] ({\p*\sx}, 0) -- ({\p*\sx}, \Ymax);
+    }
 
-\node[rowlbl, text width=2.20cm, align=right] at (\xL - 0.14, \yA + 0.5*\hR)
-  {1982\\ {\normalfont\scriptsize [Del82, FL82]}};
-\fill[exclfill]  (\xL, \yA) rectangle (\xM, \yA + \hR);
-\fill[exclpat]   (\xL, \yA) rectangle (\xM, \yA + \hR);
-\fill[priorfill] (\xM, \yA) rectangle (\xS, \yA + \hR);
-\fill[priorpat]  (\xM, \yA) rectangle (\xS, \yA + \hR);
-\draw[rowbox]    (\xL, \yA) rectangle (\xS, \yA + \hR);
-\draw[red!70!black, dashed, line width=0.6pt] (\xM, \yA) -- (\xM, \yA + \hR);
-\node[lbl, text width=2.20cm, align=center, fill=white, fill opacity=0.93, text opacity=1, inner sep=2.0pt, rounded corners=1.5pt, text=red!65!black]
-  at ({0.5*(\xL+\xM)}, \yA + 0.5*\hR) {\textbf{EXCLUDED}\\ $p \le w(l)+1$,\\ wild, bad models};
-\node[lbl, text width=2.10cm, align=center, fill=white, fill opacity=0.93, text opacity=1, inner sep=2.0pt, rounded corners=1.5pt, text=green!30!black]
-  at ({0.5*(\xM+\xS)}, \yA + 0.5*\hR) {\textbf{Local good}\\ unramified\\ \mbox{$p > w(l)+1$}};
+    \draw[GrayUncov!90!black, densely dashed, line width=1.35pt] ({1*\sx}, 0) -- ({17*\sx}, \Ymax);
 
-\fill[openfill]  (\xG, \yA) rectangle (\xR, \yA + \hR);
-\draw[rowbox]    (\xG, \yA) rectangle (\xR, \yA + \hR);
-\node[lbl, text width=8.20cm, align=center, text=black!82] at ({0.5*(\xG+\xR)}, \yA + 0.5*\hR)
-  {\textbf{OPEN:} Algebraicity of $\tau_{\mathrm{dR}}$ proved {[}Del82{]};\\
-   no uniform global Betti-to-de Rham coordinate height bound};
+    \foreach \p/\w in {3/2, 5/4, 11/10, 13/12} {
+      \filldraw[uncovsq] ({\p*\sx - 0.085}, {\w*\sy - 0.085}) rectangle ({\p*\sx + 0.085}, {\w*\sy + 0.085});
+    }
 
-\node[rowlbl, text width=2.20cm, align=right] at (\xL - 0.14, \yB + 0.5*\hR)
-  {1993--2026\\ {\normalfont\scriptsize [MW93, GR14,}\\ {\normalfont\scriptsize BMS18, CK19,}\\ {\normalfont\scriptsize BBDU26]}};
-\fill[priorfill] (\xL, \yB) rectangle (\xS, \yB + \hR);
-\fill[priorpat]  (\xL, \yB) rectangle (\xS, \yB + \hR);
-\draw[rowbox]    (\xL, \yB) rectangle (\xS, \yB + \hR);
-\node[lbl, text width=4.55cm, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, text=green!30!black]
-  at ({0.5*(\xL+\xS)}, \yB + 0.5*\hR) {\textbf{Local integral \mbox{$p$-adic}}\\ \textbf{Hodge theory}\\ all \mbox{$p \ge 2$}, arb.\ ramif.\ {[}BMS18, CK19{]}};
+    \draw[GrayUncov!90!black, densely dashed, line width=1.15pt] ({2*\sx}, {6*\sy}) -- ({7*\sx}, {6*\sy});
+    \draw[GreenPrior, densely dashed, line width=1.05pt] ({7*\sx}, {6*\sy}) -- ({19.5*\sx}, {6*\sy});
+    \foreach \p in {2, 3, 5, 7} {
+      \filldraw[uncovsq] ({\p*\sx - 0.095}, {6*\sy - 0.095}) rectangle ({\p*\sx + 0.095}, {6*\sy + 0.095});
+    }
+    \foreach \p in {11, 13, 17, 19} {
+      \draw[priorcirc] ({\p*\sx}, {6*\sy}) circle (2.7pt);
+    }
+  \end{scope}
 
-\fill[priorfill] (\xG, \yB) rectangle (\xP, \yB + \hR);
-\fill[priorpat]  (\xG, \yB) rectangle (\xP, \yB + \hR);
-\fill[openfill]  (\xP, \yB) rectangle (\xR, \yB + \hR);
-\draw[rowbox]    (\xG, \yB) rectangle (\xR, \yB + \hR);
-\draw[green!45!black, line width=0.7pt] (\xP, \yB) -- (\xP, \yB + \hR);
-\node[lbl, text width=2.44cm, align=center, fill=white, fill opacity=0.93, text opacity=1, inner sep=1.8pt, rounded corners=1.5pt, text=green!30!black]
-  at ({0.5*(\xG+\xP)}, \yB + 0.5*\hR) {\textbf{Prior (Betti side)}\\ intrinsic, poly.\ in\\ \mbox{$[E_0(b):\mathbb{Q}]$}};
-\node[lbl, text width=5.65cm, align=center, text=black!82] at ({0.5*(\xP+\xR)}, \yB + 0.5*\hR)
-  {\textbf{OPEN:} Global degree-free transfer\\ for arbitrary tensor degree \mbox{$l \ge 1$}\\ as \mbox{$[E_0(b):\mathbb{Q}] \to \infty$}};
+  \draw[axline] (0, 0) rectangle (\Xmax, \Ymax);
+  \foreach \p in {2, 3, 5, 7, 11, 13, 17, 19} {
+    \draw[axline] ({\p*\sx}, 0) -- ({\p*\sx}, -0.09);
+    \node[ticklbl, anchor=north] at ({\p*\sx}, -0.12) {$\p$};
+  }
+  \foreach \w in {0, 4, 8, 12, 16} {
+    \draw[axline] (0, {\w*\sy}) -- (-0.09, {\w*\sy});
+    \node[ticklbl, anchor=east] at (-0.13, {\w*\sy}) {$\w$};
+  }
+  \draw[GrayUncov!90!black, line width=0.9pt] (0, {6*\sy}) -- (-0.09, {6*\sy});
+  \node[font=\scriptsize\bfseries, text=InkCol, anchor=east] at (-0.13, {6*\sy}) {$6$};
+  \node[axlbl, rotate=90, anchor=south] at (-0.68, {0.5*\Ymax}) {Tensor weight $w$};
 
-\node[rowlbl, text width=2.20cm, align=right, text=green!30!black] at (\xL - 0.14, \yC + 0.5*\hR)
-  {This paper\\ {\normalfont\scriptsize (Thm.~1.1 \&}\\ {\normalfont\scriptsize Cor.~1.2)}};
-\fill[newfill]   (\xL, \yC) rectangle (\xS, \yC + \hR);
-\fill[newhatch]  (\xL, \yC) rectangle (\xS, \yC + \hR);
-\draw[green!35!black, line width=1.0pt] (\xL, \yC) rectangle (\xS, \yC + \hR);
-\node[lbl, text width=4.55cm, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.4pt, rounded corners=1.5pt, text=green!28!black]
-  at ({0.5*(\xL+\xS)}, \yC + 0.5*\hR) {\textbf{ALL primes \mbox{$p \ge 2$}, arb.\ ramif.}\\ all bad-reduction models\\ (level-$3$/$4$ covers {[}PdJ95{]})};
+  \node[halo, font=\scriptsize, align=center, text=InkMuted, anchor=north west] at (0.35, 3.82)
+    {\textbf{Not covered by \cite{FL82}} ($p \le w + 1$)\\ {\tiny unproved, not impossible ($p=2,3$, ramif., bad red.)}};
+  \node[halo, font=\scriptsize\bfseries, text=GrayUncov!85!black, rotate=19.65, anchor=south, yshift=3pt] at ({10.1*\sx}, {9.45*\sy})
+    {1982 method limit $p = w + 1$};
+  \node[halo, font=\scriptsize, anchor=center, text=InkMuted] at (10.35, 1.94)
+    {\textbf{$w = 6$ slice:} $p \le 7$ unproved (no global height)};
+  \node[halo, font=\scriptsize, align=center, text=GreenPrior!70!black] at (9.80, 0.72)
+    {\textbf{Local only (\cite{FL82}):} good unramified $p > w + 1$\\ {\tiny (no wild ramification, bad reduction, or global height bound)}};
+\end{scope}
 
-\fill[newfill]   (\xG, \yC) rectangle (\xR, \yC + \hR);
-\fill[newhatch]  (\xG, \yC) rectangle (\xR, \yC + \hR);
-\draw[green!35!black, line width=1.0pt] (\xG, \yC) rectangle (\xR, \yC + \hR);
-\node[lbl, text width=8.25cm, align=center, fill=white, fill opacity=0.96, text opacity=1, inner sep=2.2pt, rounded corners=1.5pt, text=green!26!black]
-  at ({0.5*(\xG+\xR)}, \yC + 0.5*\hR)
-  {\mbox{\textbf{PROVED (Thm.~1.1):} each fixed $\mathcal{T}$ ($l \ge 1$), all $[E_0(b):\mathbb{Q}]$}\\[1.5pt]
-   \mbox{$h(1, \tau_{\mathrm{dR}}) \le C\bigl(1 + h(b) + \log N + \log(1 + B)\bigr)$ \scriptsize($C=C(\mathcal{T})$)}\\[1.5pt]
-   \mbox{\scriptsize Cor.~1.2 (projectors): $h(1, e_{W,\mathrm{dR}}) \le C'(1 + h(b) + \log N)$}};
+% ============================================================================
+% PANEL (b): This paper (Theorem 1.1 & Corollary 1.2)
+% ============================================================================
+\begin{scope}[shift={(0, 0.35)}]
+  \node[paneltitle, text=GreenProved!75!black] at (0.0, \Ymax + 0.12)
+    {(b) This paper (Thm.~\ref{thm:main} \& Cor.~\ref{cor:projectors}): global degree-free bound for all $p \ge 2$};
 
-\draw[black!45, line width=0.55pt] (\xS + 0.11, \yC - 0.14) -- (\xS + 0.11, \yA + \hR + 0.14);
-\draw[black!45, line width=0.55pt] (\xG - 0.11, \yC - 0.14) -- (\xG - 0.11, \yA + \hR + 0.14);
+  \begin{scope}
+    \clip (0, 0) rectangle (\Xmax, \Ymax);
+    \fill[newsoftfill] ({1*\sx}, 0) -- (\Xmax, 0) -- (\Xmax, \Ymax) -- ({17*\sx}, \Ymax) -- cycle;
+    \fill[newfill] (0, 0) -- ({1*\sx}, 0) -- ({17*\sx}, \Ymax) -- (0, \Ymax) -- cycle;
+    \fill[newhatch] (0, 0) -- ({1*\sx}, 0) -- ({17*\sx}, \Ymax) -- (0, \Ymax) -- cycle;
 
-\draw[->, line width=0.9pt, black!55] (1.35, \yA - 0.06) -- (1.35, \yB + \hR + 0.08);
-\draw[->, line width=0.9pt, green!40!black] (1.35, \yB - 0.06) -- (1.35, \yC + \hR + 0.08);
+    \foreach \w in {4, 8, 12} {
+      \draw[gridline] (0, {\w*\sy}) -- (\Xmax, {\w*\sy});
+    }
+    \foreach \p in {2, 3, 5, 7, 11, 13, 17, 19} {
+      \draw[primeline] ({\p*\sx}, 0) -- ({\p*\sx}, \Ymax);
+    }
 
-\draw[line width=0.7pt] (\xL, \yC - 0.18) -- (\xS, \yC - 0.18);
-\draw ({0.5*(\xL+\xM)}, \yC - 0.18) -- ({0.5*(\xL+\xM)}, \yC - 0.28);
-\node[anchor=north, font=\scriptsize, align=center] at ({0.5*(\xL+\xM)}, \yC - 0.28) {$p \le w(l)+1$, wild,\\ bad models};
-\draw ({0.5*(\xM+\xS)}, \yC - 0.18) -- ({0.5*(\xM+\xS)}, \yC - 0.28);
-\node[anchor=north, font=\scriptsize, align=center] at ({0.5*(\xM+\xS)}, \yC - 0.28) {good unram.\\ $p > w(l) + 1$};
+    \draw[GreenProved!75!black, dashed, line width=1.05pt] ({1*\sx}, 0) -- ({17*\sx}, \Ymax);
 
-\draw[line width=0.7pt] (\xG, \yC - 0.18) -- (\xR, \yC - 0.18);
-\draw ({0.5*(\xG+\xP)}, \yC - 0.18) -- ({0.5*(\xG+\xP)}, \yC - 0.28);
-\node[anchor=north, font=\scriptsize, align=center] at ({0.5*(\xG+\xP)}, \yC - 0.28) {Betti side,\\ poly.\ in deg.};
-\draw ({0.5*(\xP+\xR)}, \yC - 0.18) -- ({0.5*(\xP+\xR)}, \yC - 0.28);
-\node[anchor=north, font=\scriptsize, align=center] at ({0.5*(\xP+\xR)}, \yC - 0.28) {each fixed tensor construction ($l \ge 1$),\\ unbounded field degree $[E_0(b):\mathbb{Q}] \to \infty$};
+    \draw[GreenProved!80!black, line width=1.65pt] ({2*\sx}, {6*\sy}) -- ({19.5*\sx}, {6*\sy});
+    \foreach \p in {2, 3, 5, 7, 11, 13, 17, 19} {
+      \filldraw[proveddot] ({\p*\sx}, {6*\sy}) circle (2.9pt);
+    }
+  \end{scope}
 
-\begin{scope}[shift={(1.48, -0.78)}]
-  \draw[gray!50, rounded corners=2pt, fill=white] (0, 0) rectangle (14.25, 0.58);
-  \fill[exclfill] (0.22, 0.15) rectangle (0.82, 0.43);
-  \fill[exclpat]  (0.22, 0.15) rectangle (0.82, 0.43);
-  \draw[red!70!black, line width=0.5pt] (0.22, 0.15) rectangle (0.82, 0.43);
-  \node[anchor=west, font=\scriptsize] at (0.94, 0.29) {Excluded};
+  \draw[axline] (0, 0) rectangle (\Xmax, \Ymax);
+  \foreach \p in {2, 3, 5, 7, 11, 13, 17, 19} {
+    \draw[axline] ({\p*\sx}, 0) -- ({\p*\sx}, -0.09);
+    \node[ticklbl, anchor=north] at ({\p*\sx}, -0.12) {$\p$};
+  }
+  \foreach \w in {0, 4, 8, 12, 16} {
+    \draw[axline] (0, {\w*\sy}) -- (-0.09, {\w*\sy});
+    \node[ticklbl, anchor=east] at (-0.13, {\w*\sy}) {$\w$};
+  }
+  \draw[GreenProved, line width=0.9pt] (0, {6*\sy}) -- (-0.09, {6*\sy});
+  \node[font=\scriptsize\bfseries, text=GreenProved!80!black, anchor=east] at (-0.13, {6*\sy}) {$6$};
+  \node[axlbl, rotate=90, anchor=south] at (-0.68, {0.5*\Ymax}) {Tensor weight $w$};
+  \node[axlbl, anchor=north] at ({0.5*\Xmax}, -0.44) {Prime $p$};
 
-  \fill[openfill] (2.90, 0.15) rectangle (3.50, 0.43);
-  \draw[gray!60, line width=0.5pt] (2.90, 0.15) rectangle (3.50, 0.43);
-  \node[anchor=west, font=\scriptsize] at (3.62, 0.29) {Open};
+  \node[halo, font=\scriptsize, align=center, text=GreenProved!70!black, anchor=north west] at (0.35, 3.82)
+    {\textbf{Covered here via \cite{CK19}} (all $p \ge 2$)\\ {\tiny arbitrary ramification \& bad reduction}};
+  \node[halo, font=\scriptsize, text=GreenProved!75!black, rotate=19.65, anchor=south, yshift=3pt] at ({10.1*\sx}, {9.45*\sy})
+    {1982 limit $p = w + 1$ (surpassed)};
+  \node[halo, font=\scriptsize, anchor=center, text=GreenProved!70!black] at (10.35, 1.94)
+    {\textbf{$w = 6$ slice:} all $p \ge 2$ covered $\longrightarrow$ global height};
+  \node[halo, font=\scriptsize, align=center, text=GreenProved!65!black] at (9.80, 0.72)
+    {\textbf{Global degree-free bound (Thm.~\ref{thm:main}):}\\
+     $h(1,\tau_{\mathrm{dR}}) \le C\bigl(1 + h(b) + \log N + \log(1+B)\bigr)$\\
+     {\tiny constant $C = C(\mathcal{T})$ independent of $[E_0(b):\mathbb{Q}]$}};
+\end{scope}
 
-  \fill[priorfill] (5.20, 0.15) rectangle (5.80, 0.43);
-  \fill[priorpat]  (5.20, 0.15) rectangle (5.80, 0.43);
-  \draw[green!45!black, line width=0.5pt] (5.20, 0.15) rectangle (5.80, 0.43);
-  \node[anchor=west, font=\scriptsize] at (5.92, 0.29) {Prior local / partial};
+% ============================================================================
+% Compact shared legend well below "Prime p"
+% ============================================================================
+\begin{scope}[shift={(0.0, -1.06)}]
+  \draw[InkMuted!45, rounded corners=2pt, fill=white] (0, 0) rectangle (\Xmax, 0.54);
 
-  \fill[newfill]  (9.45, 0.15) rectangle (10.05, 0.43);
-  \fill[newhatch] (9.45, 0.15) rectangle (10.05, 0.43);
-  \draw[green!35!black, line width=0.6pt] (9.45, 0.15) rectangle (10.05, 0.43);
-  \node[anchor=west, font=\scriptsize] at (10.17, 0.29) {\textbf{Proved here} (Thm.~1.1)};
+  \fill[exclfill] (0.25, 0.13) rectangle (0.65, 0.41);
+  \fill[exclhatch] (0.25, 0.13) rectangle (0.65, 0.41);
+  \draw[GrayUncov!85!black, line width=0.55pt] (0.25, 0.13) rectangle (0.65, 0.41);
+  \filldraw[uncovsq] (0.78, 0.19) rectangle (0.94, 0.35);
+  \node[anchor=west, font=\fontsize{6.4pt}{8pt}\selectfont, text=InkCol] at (1.02, 0.27) {Uncovered by \cite{FL82} ($p \le w+1$)};
+
+  \fill[priorfill] (5.55, 0.13) rectangle (5.95, 0.41);
+  \draw[GreenPrior, line width=0.55pt] (5.55, 0.13) rectangle (5.95, 0.41);
+  \draw[priorcirc] (6.14, 0.27) circle (2.3pt);
+  \node[anchor=west, font=\fontsize{6.4pt}{8pt}\selectfont, text=InkCol] at (6.30, 0.27) {Local only (\cite{FL82})};
+
+  \fill[newfill] (9.15, 0.13) rectangle (9.55, 0.41);
+  \fill[newhatch] (9.15, 0.13) rectangle (9.55, 0.41);
+  \draw[GreenProved, line width=0.65pt] (9.15, 0.13) rectangle (9.55, 0.41);
+  \filldraw[proveddot] (9.74, 0.27) circle (2.5pt);
+  \node[anchor=west, font=\fontsize{6.4pt}{8pt}\selectfont, text=InkCol] at (9.90, 0.27) {\textbf{Proved globally} (all $p \ge 2$)};
 \end{scope}
 
 \end{tikzpicture}}
-\caption{Chronological progress on local prime/ramification coverage (left) and global Betti-to-de Rham coordinate height bounds (right) for fixed-degree absolute Hodge tensors $\tau$ (with Betti denominator $N$ and polarized Hodge norm $\le B$) on a polarized abelian scheme $\calA \to U$ over $E_0$. Here $h(b)$ is the Weil height of $b \in U(\overline{\Q})$ and $h(1, \tau_{\dR})$ is the Weil height of the algebraic de Rham coordinates of $\tau$. Top: in 1982, Deligne \cite{Del82} proved algebraicity of $\tau_{\dR}$, while Fontaine--Laffaille \cite{FL82} gave local integral control only at unramified good primes $p > w(l) + 1$ (where the weight $w(l)$ grows with the tensor degree $l$). Middle: 1993--2026 brought polynomial-in-degree intrinsic Betti/discriminant bounds \cite{MW93,GR14,BBDU26} and prime-/ramification-free local integral $p$-adic Hodge theory \cite{BMS18,CK19}, leaving global degree-free transfer for fixed tensor constructions open. Bottom: for each fixed tensor construction $\calT$ (with $C$ allowed to depend on the family, frames, and $\calT$), Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} cover all $p \ge 2$, all ramification, and all $[E_0(b) : \Q]$ with no degree dependence.}
+\caption{Prime-versus-weight coverage in the $(p, w)$ plane for Betti-to-de Rham integral comparison and global height bounds on $\calA \to U$ over $E_0$, where $w = w(l)$ grows linearly with the tensor degree $l$ (e.g.\ $w = 2l$ on $\End(H^1(\calA_b)^{\otimes l})$). Vertical dotted lines mark primes $p \in \{2, 3, 5, 7, 11, 13, 17, 19\}$. Top~(a): classical Fontaine--Laffaille comparison \cite{FL82} assumes good reduction, unramified local fields, and $p > w + 1$, leaving the gray wedge $p \le w + 1$ uncovered---unproved by the 1982 method, not impossible (including $(3,2), (5,4), (7,6), (11,10), (13,12)$ and $p = 2, 3$); along a fixed slice such as $w = 6$, the uncovered primes $p \le 7$ prevent a global Weil height sum. Modern local integral $p$-adic Hodge theory \cite{BMS18,CK19} lifted local prime restrictions, while uniform global degree-free transfer remained open. Bottom~(b): replacing \cite{FL82} with exact $\theta$-specialization of $\Ainf$-cohomology on stable curve models \cite{CK19}, proper level-$3$/$4$ covers \cite{PdJ95}, and Siegel-space Schwarz contraction proves global coverage for all $p \ge 2$ (arbitrary ramification and bad reduction), yielding Theorem~\ref{thm:main} and Corollary~\ref{cor:projectors} independent of $[E_0(b) : \Q]$.}
 \label{fig:before-after}
 \end{figure}
+
+Quantitative bounds on algebraic cycles, endomorphisms, and Hodge tensors on abelian varieties naturally split into two complementary problems: bounding intrinsic Betti complexity (such as minimal isogeny degrees, endomorphism norms, or Hodge and Mumford--Tate discriminants) and transferring Betti bounds into explicit algebraic de Rham coordinates. Classical effective estimates---for minimal isogeny and polarization degrees by Masser--W\"ustholz \cite{MW93} and Gaudron--R\'emond \cite{GR14}, and for principally polarized Betti discriminants and canonical-projector denominators by Baldi--Binyamini--Daw--Urbanik \cite[Theorems~4.1 and~4.5]{BBDU26}---grow polynomially in the field degree $[E_0(b) : \Q]$. On the $p$-adic transfer side, classical integral comparisons such as Fontaine--Laffaille theory \cite{FL82} require good reduction, unramified local fields, and small weights ($p > \text{weight} + 1$, where the weight grows with the tensor degree $l$), excluding small primes $p = 2, 3$ and wildly ramified bad-reduction models. Integral $p$-adic Hodge-tensor constructions were previously established locally at good primes for Shimura varieties ($p > 2$ by Kisin \cite{Kis10} and $p = 2$ by Kim--Madapusi~Pera \cite{KMP16}), while Andr\'e's $G$-function method \cite{And89} yields global diophantine relations among periods of abelian pencils under archimedean proximity hypotheses. Modern integral $p$-adic Hodge theory \cite{BMS18,CK19} removed local small-prime and ramification restrictions, yet we are not aware of a uniform global Betti-to-de Rham coordinate height bound for each fixed tensor degree $l \ge 1$ over all algebraic fibers.
+
+In this paper, we prove a universal Betti-to-de Rham height transfer bound for arbitrary fixed-degree rational Hodge tensors on any smooth polarized abelian scheme $\calA \to U$ over a number field, with \emph{zero} dependence on the field degree $[E_0(b) : \Q]$ and \emph{zero} ramification, bad-reduction, or small-prime exclusions (Theorem~\ref{thm:main}; Figure~\ref{fig:before-after}, Table~\ref{tab:before-after}). As a direct corollary, orthogonal projectors onto varying rational sub-Hodge structures inside any fixed polarizable pure tensor construction satisfy a degree-free height bound $C'(1 + h(b) + \log N)$ whose constant $C'$ is independent of both $[E_0(b) : \Q]$ and the varying subspace $W$, which enters only through the Betti denominator $N$ of its projector (Corollary~\ref{cor:projectors}).
 
 \begin{table}[t]
 \centering
@@ -385,7 +435,7 @@ We now establish uniform finite-place denominator bounds at every prime $p \ge 2
 ]
 
 \node[stagebox, text width=14.4cm, align=center, font=\footnotesize] (s1)
-  {\textbf{Stage 1 — Tensor Normalization \& Fixed Bertini Curve Retraction (\S2)}\\[3pt]
+  {\textbf{Stage 1 --- Tensor Normalization \& Fixed Bertini Curve Retraction (\S2)}\\[3pt]
    \mbox{Abelian fiber $\mathcal{A}_b/\overline{\mathbb{Q}}$ + Hodge tensor $\tau \xrightarrow{\text{[Del82] + pol.}}$ balanced endomorphism $u \in \operatorname{End}(H^1(\mathcal{A}_b)^{\otimes l})$}\\[2pt]
    \mbox{Fixed Bertini curve $C \subset \mathcal{A}^2$ ($a_C \ge 2$) + Hard Lefschetz retraction $q \circ j = \mathrm{id} \Longrightarrow \widetilde{u} = j^{\otimes l} u\, q^{\otimes l}$}};
 
@@ -393,7 +443,7 @@ We now establish uniform finite-place denominator bounds at every prime $p \ge 2
   {Proof Architecture of Theorem 1.1: Uniform Finite-Place and Archimedean Control};
 
 \node[finbox, text width=6.75cm, minimum height=6.15cm, align=center, font=\scriptsize, anchor=north west] (s2f) at ($(s1.south west) + (0, -0.58cm)$)
-  {\textbf{Stage 2a — Finite Places \mbox{$v \nmid \infty$} (\S\S3--4)}\\[4pt]
+  {\textbf{Stage 2a --- Finite Places \mbox{$v \nmid \infty$} (\S\S3--4)}\\[4pt]
    \textbf{Rational comparison (Lemma 3.1):}\\
    Andr\'e motivated cycles {[}And96{]} + Blasius {[}Bla94{]}\\
    \mbox{$\Longrightarrow$ {[}Sch13{]} / {[}CK19, (6.7.2){]}: $\widetilde{u}_{\text{\'et}} \mapsto \widetilde{u}_{\mathrm{dR}}$}\\[5pt]
@@ -407,7 +457,7 @@ We now establish uniform finite-place denominator bounds at every prime $p \ge 2
    \mbox{$\Longrightarrow \max(1, \|\tau_{\mathrm{dR}}\|_v) \le |c_1 N|_v^{-1} H_v(b)^{c_2}$}};
 
 \node[infbox, text width=6.75cm, minimum height=6.15cm, align=center, font=\scriptsize, anchor=north east] (s2i) at ($(s1.south east) + (0, -0.58cm)$)
-  {\textbf{Stage 2b — Archimedean Places \mbox{$v \mid \infty$} (\S5)}\\[4pt]
+  {\textbf{Stage 2b --- Archimedean Places \mbox{$v \mid \infty$} (\S5)}\\[4pt]
    \textbf{SNC boundary resolution:}\\
    Smooth projective resolution of $\overline{U}$ over $\mathbb{C}$\\
    with SNC boundary \mbox{$t_1 \cdots t_a = 0$} on \mbox{$X_0 = 0$}\\[5pt]
@@ -422,7 +472,7 @@ We now establish uniform finite-place denominator bounds at every prime $p \ge 2
 
 \path let \p1=(s2f.south), \p2=(s2i.south), \p3=(s1.south) in
   node[goalbox, text width=14.4cm, align=center, font=\footnotesize, anchor=north] (s3) at (\x3, {min(\y1,\y2) - 0.58cm})
-  {\textbf{Stage 3 — Global Weighted Weil Height Sum (\S5): Complete Degree Independence}\\[3pt]
+  {\textbf{Stage 3 --- Global Weighted Weil Height Sum (\S5): Complete Degree Independence}\\[3pt]
    Summing \mbox{$\frac{[E_v : \mathbb{Q}_v]}{[E : \mathbb{Q}]} \log \max(1, \|\tau_{\mathrm{dR}}\|_v)$} over all places\\
    cancels \mbox{$[E : \mathbb{Q}]$} identically (zero dependence on \mbox{$[E_0(b) : \mathbb{Q}]$}):\\[3.5pt]
    \mbox{$h(1, \tau_{\mathrm{dR}}) \le C\bigl(1 + h(b) + \log N + \log(1 + B)\bigr)$}\\[2pt]
@@ -569,7 +619,7 @@ Our proof of Theorem~\ref{thm:main} relies on abelian varieties in two essential
 \end{question}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{BBDU26}
 
